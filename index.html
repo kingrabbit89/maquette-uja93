@@ -1,0 +1,2005 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UJA Seine-Saint-Denis (Barreau de Bobigny) | Maquette interactive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F4EF;
+      --surface: #FCFBF8;
+      --surface-muted: #EFECE4;
+      --ink: #141E2E;
+      --ink-soft: #3D4756;
+      --muted: #66707F;
+      --border: #E2DDD2;
+      --border-strong: #CCC5B7;
+      --accent: #B43030;
+      --accent-hover: #962525;
+      --accent-soft: #F9ECEC;
+      --navy: #141E2E;
+      --navy-hover: #213047;
+      --success: #1F6E4A;
+      --success-bg: #EBF6F0;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --max-w: 1120px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Bandeau de démonstration (pour tester Visiteur vs Adhérent) */
+    .demo-bar {
+      background: var(--navy);
+      color: #F4F2EC;
+      font-size: 13px;
+      padding: 8px 16px;
+    }
+    .demo-bar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .demo-bar-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #D2D7DF;
+    }
+    .demo-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #E06C6C;
+      display: inline-block;
+    }
+    .demo-toggle {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 4px;
+    }
+    .demo-toggle button {
+      border: 0;
+      background: transparent;
+      color: #D2D7DF;
+      padding: 4px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 500;
+      transition: background 0.15s, color 0.15s;
+    }
+    .demo-toggle button[aria-pressed="true"] {
+      background: #FCFBF8;
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    /* En-tête principal */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(246, 244, 239, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      background: none;
+      border: 0;
+      padding: 0;
+      text-align: left;
+    }
+    .brand-mark {
+      font-weight: 800;
+      font-size: 21px;
+      letter-spacing: -0.04em;
+      color: var(--navy);
+      display: inline-flex;
+      align-items: baseline;
+    }
+    .brand-mark span {
+      color: var(--accent);
+    }
+    .brand-sep {
+      width: 1px;
+      height: 24px;
+      background: var(--border-strong);
+    }
+    .brand-sub {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+    .brand-sub strong {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .brand-sub small {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-btn {
+      background: transparent;
+      border: 0;
+      color: var(--ink-soft);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-btn:hover {
+      background: var(--surface-muted);
+      color: var(--ink);
+    }
+    .nav-btn[aria-current="page"] {
+      color: var(--accent);
+      background: var(--accent-soft);
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Boutons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+    .btn-dark {
+      background: var(--navy);
+      color: #FCFBF8;
+    }
+    .btn-dark:hover {
+      background: var(--navy-hover);
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-muted);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink-soft);
+      padding: 8px 12px;
+    }
+    .btn-ghost:hover {
+      background: var(--surface-muted);
+      color: var(--ink);
+    }
+    .btn-sm {
+      padding: 7px 14px;
+      font-size: 13px;
+    }
+    .btn-lg {
+      padding: 12px 22px;
+      font-size: 15px;
+    }
+
+    .member-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px 6px 8px;
+      border-radius: 999px;
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid #C6E3D2;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .member-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--success);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* Navigation mobile */
+    .mobile-menu-btn {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 7px 10px;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .mobile-drawer {
+      display: none;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 12px 20px 18px;
+    }
+    .mobile-drawer.open {
+      display: block;
+    }
+    .mobile-drawer .nav-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+    }
+
+    /* Conteneur principal */
+    main {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+    .page-section {
+      display: none;
+    }
+    .page-section.active {
+      display: block;
+    }
+
+    /* Typographie éditoriale */
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    h1, .h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 5vw, 50px);
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin: 0 0 18px;
+    }
+    h2, .h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(24px, 3.2vw, 32px);
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin: 0;
+    }
+    h3 {
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.35;
+      margin: 0 0 6px;
+      color: var(--ink);
+    }
+    .lede {
+      font-size: 17px;
+      line-height: 1.65;
+      color: var(--ink-soft);
+      max-width: 620px;
+      margin: 0;
+    }
+
+    /* Hero accueil */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+      padding: 20px 0 52px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .hero-note {
+      margin-top: 16px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .hero-card {
+      background: var(--navy);
+      color: #F4F2EC;
+      border-radius: var(--radius-lg);
+      padding: 28px;
+    }
+    .hero-card-eyebrow {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #E3A0A0;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .hero-card h2 {
+      color: #FCFBF8;
+      font-size: 24px;
+      margin-bottom: 14px;
+    }
+    .hero-card ul {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .hero-card li {
+      font-size: 14px;
+      color: #DDE1E8;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .check-icon {
+      color: #E3A0A0;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .hero-card-footer {
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .price-tag {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      color: #FCFBF8;
+    }
+    .price-tag span {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: #B9C1CE;
+    }
+
+    /* En-têtes de section */
+    .section-block {
+      padding: 48px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-block:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .section-link {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--accent);
+      background: none;
+      border: 0;
+      cursor: pointer;
+      padding: 4px 0;
+    }
+    .section-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Listes éditoriales (Formations et Annonces) */
+    .editorial-list {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .list-row {
+      display: grid;
+      grid-template-columns: 110px 1fr auto;
+      gap: 20px;
+      align-items: center;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s;
+    }
+    .list-row:last-child {
+      border-bottom: 0;
+    }
+    .list-row:hover {
+      background: #FAF8F3;
+    }
+    .date-box {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+    .date-day {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .date-month {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--surface-muted);
+      color: var(--ink-soft);
+    }
+    .tag-accent {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .tag-success {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+    .row-action {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      text-align: right;
+    }
+    .row-price {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .row-price strong {
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    /* Bloc SOS Collab' sur l'accueil */
+    .sos-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 28px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+    .sos-banner p {
+      margin: 8px 0 0;
+      color: var(--ink-soft);
+      max-width: 640px;
+    }
+
+    /* En-tête de sous-page */
+    .page-header {
+      padding: 12px 0 32px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 32px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    /* Filtres */
+    .filters-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink-soft);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .filter-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+    .filter-pill.active {
+      background: var(--navy);
+      color: #FCFBF8;
+      border-color: var(--navy);
+    }
+    .search-input {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 14px;
+      color: var(--ink);
+      min-width: 240px;
+    }
+
+    /* Bannière d'information tarifaire sur Formations */
+    .info-strip {
+      background: var(--surface-muted);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+    .info-strip.member-strip {
+      background: var(--success-bg);
+      color: #164E35;
+      border: 1px solid #C6E3D2;
+    }
+
+    /* Annonces : ligne adaptée */
+    .ad-row {
+      display: grid;
+      grid-template-columns: 140px 1fr auto;
+      gap: 20px;
+      align-items: center;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s;
+    }
+    .ad-row:last-child { border-bottom: 0; }
+    .ad-row:hover { background: #FAF8F3; }
+    .ad-excerpt {
+      font-size: 14px;
+      color: var(--ink-soft);
+      margin: 4px 0 0;
+    }
+
+    /* Grille 2 colonnes (SOS Collab' et Adhésion) */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 28px;
+    }
+    .card-muted {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+    }
+
+    /* Formulaires */
+    .form-group {
+      margin-bottom: 18px;
+    }
+    .form-label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .form-control {
+      width: 100%;
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 10px 13px;
+      color: var(--ink);
+      font-size: 14.5px;
+    }
+    .form-control:focus {
+      border-color: var(--navy);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(20, 30, 46, 0.12);
+    }
+    textarea.form-control {
+      min-height: 120px;
+      resize: vertical;
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      cursor: pointer;
+    }
+    .checkbox-row input {
+      margin-top: 3px;
+      accent-color: var(--accent);
+    }
+
+    /* Ressources */
+    .resources-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .resource-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .resource-card p {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+    .resource-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Tarifs adhésion */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+    .pricing-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .pricing-card.featured {
+      border-color: var(--navy);
+      border-width: 2px;
+    }
+    .pricing-amount {
+      font-family: var(--font-serif);
+      font-size: 40px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1;
+      margin: 10px 0 4px;
+    }
+    .pricing-amount span {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+    .pricing-list {
+      list-style: none;
+      padding: 0;
+      margin: 16px 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    /* Modale */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 30, 46, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      max-width: 540px;
+      width: 100%;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .modal-close {
+      background: var(--surface-muted);
+      border: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      color: var(--ink);
+      font-size: 18px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .choice-box {
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      background: #FFFFFF;
+    }
+    .choice-box.recommended {
+      border: 2px solid var(--accent);
+      background: #FFFDFC;
+    }
+
+    /* Toast de confirmation */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--navy);
+      color: #FCFBF8;
+      padding: 13px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 120;
+      max-width: 380px;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Pied de page */
+    footer {
+      background: var(--navy);
+      color: #D2D7DF;
+      padding: 48px 20px 32px;
+      font-size: 14px;
+    }
+    .footer-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .footer-title {
+      color: #FCFBF8;
+      font-weight: 600;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+    .footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .footer-links button, .footer-links a {
+      background: none;
+      border: 0;
+      padding: 0;
+      color: #C5CBD6;
+      cursor: pointer;
+      font-size: 14px;
+      text-align: left;
+    }
+    .footer-links button:hover, .footer-links a:hover {
+      color: #FFFFFF;
+      text-decoration: underline;
+    }
+    .footer-bottom {
+      max-width: var(--max-w);
+      margin: 20px auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
+      color: #9AA3B2;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero, .two-col, .pricing-grid, .resources-grid, .footer-inner {
+        grid-template-columns: 1fr;
+      }
+      .main-nav {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .list-row, .ad-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .row-action {
+        align-items: flex-start;
+        text-align: left;
+      }
+    }
+    @media (max-width: 480px) {
+      .header-inner {
+        padding: 12px 14px;
+        gap: 10px;
+      }
+      .brand-sep, .brand-sub small {
+        display: none;
+      }
+      .search-input {
+        min-width: 0;
+        width: 100%;
+      }
+      .sos-banner {
+        padding: 22px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barre de démonstration pour tester les deux profils -->
+  <div class="demo-bar" role="region" aria-label="Simulateur de vue de la maquette">
+    <div class="demo-bar-inner">
+      <div class="demo-bar-label">
+        <span class="demo-dot" aria-hidden="true"></span>
+        <span><strong>Maquette interactive UJA 93</strong> : testez la différence entre un visiteur et un adhérent connecté</span>
+      </div>
+      <div class="demo-toggle" role="group" aria-label="Changer de statut">
+        <button type="button" id="btnModeVisitor" aria-pressed="true" onclick="setMemberMode(false)">Vue visiteur</button>
+        <button type="button" id="btnModeMember" aria-pressed="false" onclick="setMemberMode(true)">Vue adhérent connecté</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- En-tête du site -->
+  <header class="site-header">
+    <div class="header-inner">
+      <button type="button" class="brand" onclick="navigate('accueil')" aria-label="Retour à l'accueil UJA Seine-Saint-Denis">
+        <span class="brand-mark">UJA<span>93</span></span>
+        <span class="brand-sep" aria-hidden="true"></span>
+        <span class="brand-sub">
+          <strong>Seine-Saint-Denis</strong>
+          <small>Barreau de Bobigny</small>
+        </span>
+      </button>
+
+      <nav class="main-nav" aria-label="Navigation principale">
+        <button type="button" class="nav-btn" data-nav="accueil" aria-current="page" onclick="navigate('accueil')">Accueil</button>
+        <button type="button" class="nav-btn" data-nav="formations" onclick="navigate('formations')">Formations</button>
+        <button type="button" class="nav-btn" data-nav="annonces" onclick="navigate('annonces')">Petites annonces</button>
+        <button type="button" class="nav-btn" data-nav="sos" onclick="navigate('sos')">SOS Collab'</button>
+        <button type="button" class="nav-btn" data-nav="ressources" onclick="navigate('ressources')">Ressources</button>
+      </nav>
+
+      <div class="header-actions" id="headerActions">
+        <!-- Rempli dynamiquement selon le statut Visiteur / Adhérent -->
+      </div>
+
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileDrawer" onclick="toggleMobileMenu()">Menu</button>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <button type="button" class="nav-btn" onclick="navigate('accueil'); toggleMobileMenu()">Accueil</button>
+      <button type="button" class="nav-btn" onclick="navigate('formations'); toggleMobileMenu()">Formations</button>
+      <button type="button" class="nav-btn" onclick="navigate('annonces'); toggleMobileMenu()">Petites annonces</button>
+      <button type="button" class="nav-btn" onclick="navigate('sos'); toggleMobileMenu()">SOS Collab'</button>
+      <button type="button" class="nav-btn" onclick="navigate('ressources'); toggleMobileMenu()">Ressources</button>
+      <button type="button" class="nav-btn" onclick="navigate('adherer'); toggleMobileMenu()">Adhérer</button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ==================== PAGE 1 : ACCUEIL ==================== -->
+    <section id="page-accueil" class="page-section active" aria-labelledby="hero-title">
+      <div class="hero">
+        <div>
+          <p class="eyebrow">Union des Jeunes Avocats de Seine-Saint-Denis</p>
+          <h1 id="hero-title">Se former, s'entraider et exercer sereinement au barreau de Bobigny.</h1>
+          <p class="lede">
+            Le syndicat des jeunes avocats et élèves-avocats du 93. Accédez à nos formations validées, consultez les offres du barreau et contactez un confrère en toute confidentialité.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary btn-lg" onclick="navigate('adherer')">Adhérer à l'UJA 93</button>
+            <button type="button" class="btn btn-secondary btn-lg" onclick="navigate('formations')">Voir les formations</button>
+          </div>
+          <p class="hero-note">Toutes nos formations sont accessibles sans surcoût dès l'adhésion annuelle.</p>
+        </div>
+
+        <aside class="hero-card" aria-label="Avantages de l'adhésion">
+          <div class="hero-card-eyebrow">Adhésion annuelle 2026</div>
+          <h2>Un accès direct à l'essentiel, sans frais cachés.</h2>
+          <ul>
+            <li><span class="check-icon" aria-hidden="true">✓</span><span><strong>Formations incluses</strong> toute l'année (présentiel à Bobigny et visio)</span></li>
+            <li><span class="check-icon" aria-hidden="true">✓</span><span><strong>Guides et modèles pratiques</strong> téléchargeables (collaboration, pénal, honoraires)</span></li>
+            <li><span class="check-icon" aria-hidden="true">✓</span><span><strong>Soutien du syndicat</strong> et défense des jeunes avocats auprès de l'Ordre</span></li>
+          </ul>
+          <div class="hero-card-footer">
+            <div class="price-tag">25 € <span>/ an (10 € élève-avocat)</span></div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="navigate('adherer')">Rejoindre</button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Prochaines formations (aperçu) -->
+      <div class="section-block">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" style="margin-bottom: 6px;">Formation continue</p>
+            <h2>Prochaines formations</h2>
+          </div>
+          <button type="button" class="section-link" onclick="navigate('formations')">Voir tout le programme →</button>
+        </div>
+        <div class="editorial-list" id="homeFormationsList"></div>
+      </div>
+
+      <!-- SOS Collab' (mise en avant simple) -->
+      <div class="section-block">
+        <div class="sos-banner">
+          <div>
+            <p class="eyebrow" style="margin-bottom: 6px;">Entraide confidentielle</p>
+            <h2>Une difficulté en collaboration ? Contactez SOS Collab'.</h2>
+            <p>
+              Rétrocession, rupture de contrat, charge de travail ou question déontologique : écrivez directement aux membres du bureau de l'UJA 93. Échange strictement confidentiel, sans intermédiaire.
+            </p>
+          </div>
+          <button type="button" class="btn btn-dark btn-lg" onclick="navigate('sos')">Écrire à SOS Collab'</button>
+        </div>
+      </div>
+
+      <!-- Dernières annonces (aperçu) -->
+      <div class="section-block">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" style="margin-bottom: 6px;">Vie du barreau</p>
+            <h2>Dernières petites annonces</h2>
+          </div>
+          <button type="button" class="section-link" onclick="navigate('annonces')">Toutes les annonces →</button>
+        </div>
+        <div class="editorial-list" id="homeAdsList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2 : FORMATIONS ==================== -->
+    <section id="page-formations" class="page-section" aria-labelledby="formations-title">
+      <div class="page-header">
+        <div>
+          <p class="eyebrow">Formation continue</p>
+          <h1 id="formations-title" style="margin-bottom: 10px;">Formations de l'UJA 93</h1>
+          <p class="lede">
+            Des formations pratiques animées par des confrères du barreau. Visibles par tous, incluses gratuitement pour les adhérents ou accessibles à l'unité.
+          </p>
+        </div>
+      </div>
+
+      <div id="formationsStatusStrip" class="info-strip"></div>
+
+      <div class="filters-bar">
+        <div class="filter-pills" id="formationTopicFilters" role="group" aria-label="Filtrer par matière">
+          <button type="button" class="filter-pill active" onclick="filterFormations('toutes', this)">Toutes</button>
+          <button type="button" class="filter-pill" onclick="filterFormations('Pénal', this)">Pénal</button>
+          <button type="button" class="filter-pill" onclick="filterFormations('Étrangers', this)">Droit des étrangers</button>
+          <button type="button" class="filter-pill" onclick="filterFormations('Procédure', this)">Procédure</button>
+          <button type="button" class="filter-pill" onclick="filterFormations('Installation', this)">Installation</button>
+        </div>
+        <div class="filter-pills" id="formationFormatFilters" role="group" aria-label="Filtrer par format">
+          <button type="button" class="filter-pill active" onclick="filterFormationFormat('tous', this)">Tous formats</button>
+          <button type="button" class="filter-pill" onclick="filterFormationFormat('Présentiel', this)">Bobigny</button>
+          <button type="button" class="filter-pill" onclick="filterFormationFormat('Visio', this)">Visio</button>
+        </div>
+      </div>
+
+      <div class="editorial-list" id="formationsList"></div>
+    </section>
+
+    <!-- ==================== PAGE 3 : PETITES ANNONCES ==================== -->
+    <section id="page-annonces" class="page-section" aria-labelledby="annonces-title">
+      <div class="page-header">
+        <div>
+          <p class="eyebrow">Opportunités du 93</p>
+          <h1 id="annonces-title" style="margin-bottom: 10px;">Petites annonces</h1>
+          <p class="lede">
+            Collaborations, stages, partages de bureaux, vacations et substitutions devant les juridictions de Seine-Saint-Denis.
+          </p>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="openPostAdModal()">Déposer une annonce</button>
+      </div>
+
+      <div class="filters-bar">
+        <div class="filter-pills" id="adCategoryFilters" role="group" aria-label="Filtrer par catégorie">
+          <button type="button" class="filter-pill active" onclick="filterAds('toutes', this)">Toutes</button>
+          <button type="button" class="filter-pill" onclick="filterAds('Collaboration', this)">Collaborations</button>
+          <button type="button" class="filter-pill" onclick="filterAds('Stage', this)">Stages</button>
+          <button type="button" class="filter-pill" onclick="filterAds('Bureau', this)">Bureaux</button>
+          <button type="button" class="filter-pill" onclick="filterAds('Vacation', this)">Vacations &amp; substitutions</button>
+        </div>
+        <input type="search" class="search-input" id="adSearchInput" placeholder="Rechercher (ex : pénal, Bobigny...)" oninput="renderAds()" aria-label="Rechercher une petite annonce" />
+      </div>
+
+      <div class="editorial-list" id="adsList"></div>
+    </section>
+
+    <!-- ==================== PAGE 4 : SOS COLLAB' ==================== -->
+    <section id="page-sos" class="page-section" aria-labelledby="sos-title">
+      <div class="page-header">
+        <div>
+          <p class="eyebrow">Solidarité &amp; entraide</p>
+          <h1 id="sos-title" style="margin-bottom: 10px;">SOS Collab'</h1>
+          <p class="lede">
+            Un espace d'écoute direct et confidentiel, animé par des jeunes avocats du bureau de l'UJA 93. Aucune messagerie stockée sur le site : votre message est transmis directement sur la boîte mail dédiée du syndicat.
+          </p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h2 style="font-size: 24px; margin-bottom: 8px;">Nous écrire en toute confidentialité</h2>
+          <p style="font-size: 14px; color: var(--muted); margin: 0 0 22px;">
+            Votre demande est envoyée directement à <strong>sos-collab@uja93.fr</strong>. Un confrère du bureau vous répond sous 24 à 48 heures.
+          </p>
+
+          <form id="sosForm" onsubmit="submitSosForm(event)">
+            <div class="form-group">
+              <label class="form-label" for="sosSubject">Sujet de votre demande</label>
+              <select class="form-control" id="sosSubject" required>
+                <option value="">Choisir un sujet...</option>
+                <option>Contrat de collaboration et rétrocession</option>
+                <option>Rupture de collaboration ou délai de prévenance</option>
+                <option>Charge de travail, congés ou maternité / paternité</option>
+                <option>Question déontologique ou conflit au cabinet</option>
+                <option>Installation ou début d'exercice</option>
+                <option>Autre situation</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="sosContact">Votre e-mail ou téléphone pour vous répondre</label>
+              <input type="text" class="form-control" id="sosContact" placeholder="prenom.nom@cabinet.fr ou 06 ..." required />
+            </div>
+
+            <div class="form-group">
+              <label class="checkbox-row">
+                <input type="checkbox" id="sosAnon" />
+                <span>Je préfère rester anonyme dans un premier temps (indiquez uniquement une adresse e-mail personnelle ci-dessus).</span>
+              </label>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="sosMessage">Exposez brièvement votre situation</label>
+              <textarea class="form-control" id="sosMessage" placeholder="Décrivez votre question ou le contexte. Ces informations restent strictement confidentielles." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">Envoyer au bureau SOS Collab'</button>
+          </form>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 18px;">
+          <div class="card-muted">
+            <h3>Comment fonctionne SOS Collab' ?</h3>
+            <p style="font-size: 14px; color: var(--ink-soft); margin: 8px 0 12px;">
+              <strong>1. Vous nous écrivez</strong> via ce formulaire ou directement par e-mail.<br /><br />
+              <strong>2. Réception directe</strong> sur la messagerie sécurisée du bureau de l'UJA 93 (pas de forum public, pas de messagerie interne).<br /><br />
+              <strong>3. Réponse concrète</strong> par un confrère bénévole, par retour de mail ou par appel téléphonique selon votre préférence.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Contact direct par e-mail</h3>
+            <p style="font-size: 14px; color: var(--ink-soft); margin: 6px 0 14px;">
+              Vous préférez écrire depuis votre propre messagerie ?
+            </p>
+            <a href="mailto:sos-collab@uja93.fr?subject=Demande%20SOS%20Collab%20UJA%2093" class="btn btn-secondary" style="width: 100%;">
+              Écrire à sos-collab@uja93.fr
+            </a>
+            <p style="font-size: 12.5px; color: var(--muted); margin: 12px 0 0;">
+              Ouvert à tous les jeunes avocats et élèves-avocats du barreau de Bobigny, adhérents ou non.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 5 : RESSOURCES ==================== -->
+    <section id="page-ressources" class="page-section" aria-labelledby="ressources-title">
+      <div class="page-header">
+        <div>
+          <p class="eyebrow">Boîte à outils</p>
+          <h1 id="ressources-title" style="margin-bottom: 10px;">Ressources utiles</h1>
+          <p class="lede">
+            Guides pratiques, trames et modèles à jour pour le quotidien du jeune avocat. Le catalogue est public ; le téléchargement est réservé aux adhérents de l'UJA 93.
+          </p>
+        </div>
+      </div>
+
+      <div id="resourcesStatusStrip" class="info-strip"></div>
+
+      <div class="resources-grid" id="resourcesGrid"></div>
+    </section>
+
+    <!-- ==================== PAGE 6 : ADHÉRER ==================== -->
+    <section id="page-adherer" class="page-section" aria-labelledby="adherer-title">
+      <div class="page-header">
+        <div>
+          <p class="eyebrow">Rejoindre le syndicat</p>
+          <h1 id="adherer-title" style="margin-bottom: 10px;">Adhérer à l'UJA 93</h1>
+          <p class="lede">
+            Une cotisation simple de 25 € par an, rentabilisée dès vos premières formations. Le paiement sécurisé crée automatiquement votre accès adhérent.
+          </p>
+        </div>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="pricing-card featured">
+          <div>
+            <span class="tag tag-accent">Tarif standard</span>
+            <h2 style="margin-top: 12px;">Avocat au barreau</h2>
+            <div class="pricing-amount">25 € <span>/ an</span></div>
+            <p style="font-size: 14px; color: var(--muted); margin: 0;">Pour les avocats collaborateurs ou installés de moins de 40 ans.</p>
+            <ul class="pricing-list">
+              <li>✓ Accès illimité et gratuit à toutes les formations de l'UJA 93</li>
+              <li>✓ Téléchargement de tous les modèles et guides pratiques</li>
+              <li>✓ Invitation aux événements et rencontres du barreau</li>
+              <li>✓ Droit de vote à l'assemblée générale</li>
+            </ul>
+          </div>
+          <button type="button" class="btn btn-primary btn-lg" onclick="simulateMembershipPayment('Avocat (25 €/an)')">
+            Adhérer en ligne (25 €)
+          </button>
+        </div>
+
+        <div class="pricing-card">
+          <div>
+            <span class="tag">Tarif réduit</span>
+            <h2 style="margin-top: 12px;">Élève-avocat (EFB / HEDAC)</h2>
+            <div class="pricing-amount">10 € <span>/ an</span></div>
+            <p style="font-size: 14px; color: var(--muted); margin: 0;">Pour les élèves-avocats en stage ou en PPI en Seine-Saint-Denis.</p>
+            <ul class="pricing-list">
+              <li>✓ Accès gratuit à l'ensemble des formations pratiques</li>
+              <li>✓ Accès complet aux guides (installation, collaboration, audiences)</li>
+              <li>✓ Accès prioritaire aux offres de stage et premières collaborations</li>
+              <li>✓ Accompagnement avant la prestation de serment</li>
+            </ul>
+          </div>
+          <button type="button" class="btn btn-dark btn-lg" onclick="simulateMembershipPayment('Élève-avocat (10 €/an)')">
+            Adhérer en ligne (10 €)
+          </button>
+        </div>
+      </div>
+
+      <div class="card-muted">
+        <h3>Comment fonctionne l'accès membre après le paiement ?</h3>
+        <p style="font-size: 14.5px; color: var(--ink-soft); margin: 8px 0 0;">
+          Dès validation du paiement (via HelloAsso ou Stripe), vous recevez votre reçu de cotisation par e-mail ainsi qu'un lien de connexion direct. Plus besoin de retenir un mot de passe complexe : votre adresse e-mail suffit pour vous inscrire gratuitement aux formations et télécharger les ressources.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 7 : MON ESPACE (LÉGER) ==================== -->
+    <section id="page-espace" class="page-section" aria-labelledby="espace-title">
+      <div class="page-header">
+        <div>
+          <p class="eyebrow">Espace adhérent</p>
+          <h1 id="espace-title" style="margin-bottom: 10px;">Bonjour Me Camille Laurent</h1>
+          <p class="lede">
+            Un espace volontairement simple : votre statut de cotisation, vos inscriptions aux formations et l'accès direct aux ressources.
+          </p>
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="setMemberMode(false); navigate('accueil')">Se déconnecter</button>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <h2 style="font-size: 24px; margin-bottom: 16px;">Mes inscriptions aux formations</h2>
+          <div class="editorial-list" id="memberRegistrationsList"></div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 18px;">
+          <div class="card">
+            <span class="tag tag-success">Cotisation 2026 à jour</span>
+            <h3 style="margin-top: 12px;">Adhérente UJA 93</h3>
+            <p style="font-size: 14px; color: var(--ink-soft); margin: 6px 0 16px;">
+              Valable jusqu'au 31 décembre 2026. Vos inscriptions aux formations sont automatiquement prises en charge sans surcoût.
+            </p>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="showToast('Reçu de cotisation 2026 téléchargé (PDF).')">
+              Télécharger mon reçu (PDF)
+            </button>
+          </div>
+
+          <div class="card-muted">
+            <h3>Accès rapide</h3>
+            <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 12px;">
+              <button type="button" class="btn btn-secondary btn-sm" style="justify-content: flex-start;" onclick="navigate('formations')">Parcourir les formations →</button>
+              <button type="button" class="btn btn-secondary btn-sm" style="justify-content: flex-start;" onclick="navigate('ressources')">Ouvrir les ressources adhérents →</button>
+              <button type="button" class="btn btn-secondary btn-sm" style="justify-content: flex-start;" onclick="navigate('sos')">Contacter SOS Collab' →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Pied de page sobre -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-title" style="font-size: 18px; letter-spacing: -0.02em;">UJA Seine-Saint-Denis</div>
+        <p style="margin: 0; max-width: 340px; color: #B7C0CE; font-size: 13.5px;">
+          Union des Jeunes Avocats du barreau de la Seine-Saint-Denis.<br />
+          Palais de justice de Bobigny, 173 avenue Paul Vaillant-Couturier, 93000 Bobigny.
+        </p>
+      </div>
+      <div>
+        <div class="footer-title">Navigation</div>
+        <ul class="footer-links">
+          <li><button type="button" onclick="navigate('formations')">Formations</button></li>
+          <li><button type="button" onclick="navigate('annonces')">Petites annonces</button></li>
+          <li><button type="button" onclick="navigate('sos')">SOS Collab'</button></li>
+          <li><button type="button" onclick="navigate('ressources')">Ressources utiles</button></li>
+          <li><button type="button" onclick="navigate('adherer')">Adhérer</button></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-title">Contact</div>
+        <ul class="footer-links">
+          <li><a href="mailto:contact@uja93.fr">contact@uja93.fr</a></li>
+          <li><a href="mailto:sos-collab@uja93.fr">sos-collab@uja93.fr</a></li>
+          <li><a href="#top" onclick="showToast('Page LinkedIn UJA 93 (lien externe).'); return false;">LinkedIn</a></li>
+          <li><a href="#top" onclick="showToast('Compte Instagram UJA 93 (lien externe).'); return false;">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 UJA Seine-Saint-Denis</span>
+      <span>Mentions légales · Politique de confidentialité</span>
+    </div>
+  </footer>
+
+  <!-- Modale polyvalente -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="if(event.target===this) closeModal()">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow" id="modalEyebrow" style="margin-bottom: 4px;"></p>
+          <h2 id="modalTitle" style="font-size: 24px;"></h2>
+        </div>
+        <button type="button" class="modal-close" aria-label="Fermer la fenêtre" onclick="closeModal()">×</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Notification toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // Données d'exemple réalistes pour le barreau de Bobigny
+    const formations = [
+      {
+        id: 'f1',
+        day: '12',
+        month: 'Mars 2026',
+        title: 'Maîtriser la garde à vue et les nullités en pratique',
+        topic: 'Pénal',
+        format: 'Présentiel',
+        location: 'Palais de justice de Bobigny',
+        time: '9h30 - 12h30 (3h validées)',
+        speaker: 'Me Sophie Durand',
+        unitPrice: 20
+      },
+      {
+        id: 'f2',
+        day: '25',
+        month: 'Mars 2026',
+        title: 'Actualité du contentieux des étrangers devant le TA de Montreuil',
+        topic: 'Étrangers',
+        format: 'Visio',
+        location: 'Visioconférence',
+        time: '14h00 - 17h00 (3h validées)',
+        speaker: 'Me Karim Aït-Ouarab',
+        unitPrice: 20
+      },
+      {
+        id: 'f3',
+        day: '08',
+        month: 'Avril 2026',
+        title: 'S\'installer dans le 93 : statut, fiscalité et premiers clients',
+        topic: 'Installation',
+        format: 'Présentiel',
+        location: 'Maison de l\'Avocat, Bobigny',
+        time: '9h30 - 11h30 (2h validées)',
+        speaker: 'Me Inès Bensoussan',
+        unitPrice: 20
+      },
+      {
+        id: 'f4',
+        day: '17',
+        month: 'Avril 2026',
+        title: 'Réforme de la procédure civile : les pièges à éviter au RPVA',
+        topic: 'Procédure',
+        format: 'Visio',
+        location: 'Visioconférence',
+        time: '14h00 - 16h00 (2h validées)',
+        speaker: 'Me Thomas Lefèvre',
+        unitPrice: 20
+      }
+    ];
+
+    const ads = [
+      {
+        id: 'a1',
+        category: 'Collaboration',
+        title: 'Collaborateur ou collaboratrice en droit social (2 à 4 ans)',
+        city: 'Bobigny',
+        date: 'Il y a 2 jours',
+        excerpt: 'Cabinet à taille humaine proche du Tribunal recherche un(e) collaborateur(trice) pour dossiers contentieux CPH et conseil.',
+        contact: 'recrutement@cabinet-exemple93.fr',
+        details: 'Rétrocession conforme au barème de l\'Ordre, télétravail partiel possible, développement de clientèle personnelle encouragé.'
+      },
+      {
+        id: 'a2',
+        category: 'Bureau',
+        title: 'Bureau lumineux de 14 m² à partager face au Palais',
+        city: 'Bobigny',
+        date: 'Il y a 4 jours',
+        excerpt: 'Bureau calme dans cabinet partagé avec 2 confrères, à 3 minutes à pied du Tribunal judiciaire. Salle de réunion et fibre incluses.',
+        contact: 'bureaux@cabinet-bobigny.fr',
+        details: 'Loyer mensuel 650 € HT charges comprises (internet, imprimante, ménage, salle d\'attente). Disponible immédiatement.'
+      },
+      {
+        id: 'a3',
+        category: 'Vacation',
+        title: 'Vacation audience JLD (contentieux des étrangers)',
+        city: 'Bobigny',
+        date: 'Il y a 5 jours',
+        excerpt: 'Recherche confrère disponible les mardis matin pour vacations JLD au tribunal de Bobigny. Dossiers transmis 48h avant.',
+        contact: 'vacations@avocat-93.fr',
+        details: 'Rémunération forfaitaire par audience. Première expérience en droit des étrangers appréciée.'
+      },
+      {
+        id: 'a4',
+        category: 'Stage',
+        title: 'Stage final EFB en droit pénal général et routier',
+        city: 'Saint-Denis',
+        date: 'Il y a 6 jours',
+        excerpt: 'Stage de 6 mois à compter de juillet 2026. Rédaction de conclusions, préparation des audiences correctionnelles et déplacements.',
+        contact: 'stage@penal93.fr',
+        details: 'Gratification au-delà du minimum légal, encadrement direct par l\'associé fondateur.'
+      }
+    ];
+
+    const resources = [
+      {
+        id: 'r1',
+        type: 'Guide pratique',
+        title: 'Guide du jeune collaborateur libéral (édition 2026)',
+        desc: 'Rétrocession, congés, clientèle personnelle, clause de non-concurrence et rupture du contrat : tous vos droits expliqués simplement.',
+        format: 'PDF · 24 pages'
+      },
+      {
+        id: 'r2',
+        type: 'Modèle Word',
+        title: 'Trame de conclusions de nullité en garde à vue',
+        desc: 'Modèle commenté et à jour de la jurisprudence récente de la Chambre criminelle, prêt à adapter à vos dossiers.',
+        format: 'DOCX · Modifiable'
+      },
+      {
+        id: 'r3',
+        type: 'Check-list',
+        title: 'Check-list audience JLD (étrangers et détention)',
+        desc: 'Les délais clés, mentions obligatoires et points de procédure à vérifier avant d\'entrer en salle d\'audience.',
+        format: 'PDF · 2 pages'
+      },
+      {
+        id: 'r4',
+        type: 'Modèle Word',
+        title: 'Convention d\'honoraires type (forfait et résultat)',
+        desc: 'Modèle conforme au RIN avec clauses de médiation de la consommation et échéancier de paiement.',
+        format: 'DOCX · Modifiable'
+      }
+    ];
+
+    // État de la maquette
+    let isMember = false;
+    let registeredFormationIds = new Set(['f1']);
+    let currentFormationTopic = 'toutes';
+    let currentFormationFormat = 'tous';
+    let currentAdCategory = 'toutes';
+    let currentPage = 'accueil';
+
+    function setMemberMode(member) {
+      isMember = member;
+      document.getElementById('btnModeVisitor').setAttribute('aria-pressed', String(!member));
+      document.getElementById('btnModeMember').setAttribute('aria-pressed', String(member));
+      renderHeaderActions();
+      renderHome();
+      renderFormations();
+      renderResources();
+      renderMemberSpace();
+      if (!member && currentPage === 'espace') {
+        navigate('accueil');
+      }
+    }
+
+    function navigate(page) {
+      currentPage = page;
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+      const target = document.getElementById('page-' + page);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.main-nav .nav-btn').forEach(btn => {
+        if (btn.dataset.nav === page) {
+          btn.setAttribute('aria-current', 'page');
+        } else {
+          btn.removeAttribute('aria-current');
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobileDrawer');
+      const btn = document.getElementById('mobileMenuBtn');
+      const isOpen = drawer.classList.toggle('open');
+      if (btn) btn.setAttribute('aria-expanded', String(isOpen));
+    }
+
+    function renderHeaderActions() {
+      const container = document.getElementById('headerActions');
+      if (isMember) {
+        container.innerHTML = `
+          <button type="button" class="member-pill" onclick="navigate('espace')" title="Ouvrir mon espace adhérent">
+            <span class="member-avatar" aria-hidden="true">CL</span>
+            <span>Me C. Laurent</span>
+          </button>
+        `;
+      } else {
+        container.innerHTML = `
+          <button type="button" class="btn btn-ghost btn-sm" onclick="openLoginModal()">Connexion</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="navigate('adherer')">Adhérer</button>
+        `;
+      }
+    }
+
+    function formationRowHTML(f) {
+      const isReg = isMember && registeredFormationIds.has(f.id);
+      let actionHtml = '';
+      if (isMember) {
+        if (isReg) {
+          actionHtml = `
+            <span class="tag tag-success">Inscrit(e)</span>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="toggleRegistration('${f.id}')">Annuler</button>
+          `;
+        } else {
+          actionHtml = `
+            <div class="row-price"><strong>Inclus dans votre adhésion</strong></div>
+            <button type="button" class="btn btn-dark btn-sm" onclick="toggleRegistration('${f.id}')">S'inscrire gratuitement</button>
+          `;
+        }
+      } else {
+        actionHtml = `
+          <div class="row-price"><strong>Gratuit adhérent</strong> · ${f.unitPrice} € à l'unité</div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="openFormationModal('${f.id}')">S'inscrire</button>
+        `;
+      }
+
+      return `
+        <div class="list-row">
+          <div class="date-box">
+            <span class="date-day">${f.day}</span>
+            <span class="date-month">${f.month}</span>
+          </div>
+          <div>
+            <h3>${f.title}</h3>
+            <div class="meta-row">
+              <span class="tag">${f.topic}</span>
+              <span>${f.time}</span>
+              <span>· ${f.location}</span>
+              <span>· Par ${f.speaker}</span>
+            </div>
+          </div>
+          <div class="row-action">${actionHtml}</div>
+        </div>
+      `;
+    }
+
+    function renderHome() {
+      document.getElementById('homeFormationsList').innerHTML = formations.slice(0, 3).map(formationRowHTML).join('');
+      document.getElementById('homeAdsList').innerHTML = ads.slice(0, 3).map(adRowHTML).join('');
+    }
+
+    function renderFormations() {
+      const strip = document.getElementById('formationsStatusStrip');
+      if (isMember) {
+        strip.className = 'info-strip member-strip';
+        strip.innerHTML = `
+          <div><strong>Vous êtes connecté(e) en tant qu'adhérent(e) :</strong> toutes les formations ci-dessous sont incluses sans supplément.</div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="navigate('espace')">Voir mes inscriptions</button>
+        `;
+      } else {
+        strip.className = 'info-strip';
+        strip.innerHTML = `
+          <div><strong>Adhérents :</strong> inscription gratuite incluse. <strong>Non-adhérents :</strong> inscription possible à l'unité (20 €) ou adhésion annuelle à 25 €.</div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="navigate('adherer')">Adhérer (25 €/an)</button>
+        `;
+      }
+
+      const filtered = formations.filter(f => {
+        const okTopic = currentFormationTopic === 'toutes' || f.topic === currentFormationTopic;
+        const okFormat = currentFormationFormat === 'tous' || f.format === currentFormationFormat;
+        return okTopic && okFormat;
+      });
+
+      const list = document.getElementById('formationsList');
+      list.innerHTML = filtered.length
+        ? filtered.map(formationRowHTML).join('')
+        : '<div style="padding: 32px; text-align: center; color: var(--muted);">Aucune formation ne correspond à ces critères.</div>';
+    }
+
+    function filterFormations(topic, el) {
+      currentFormationTopic = topic;
+      document.querySelectorAll('#formationTopicFilters .filter-pill').forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
+      renderFormations();
+    }
+
+    function filterFormationFormat(fmt, el) {
+      currentFormationFormat = fmt;
+      document.querySelectorAll('#formationFormatFilters .filter-pill').forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
+      renderFormations();
+    }
+
+    function toggleRegistration(id) {
+      if (registeredFormationIds.has(id)) {
+        registeredFormationIds.delete(id);
+        showToast('Inscription annulée.');
+      } else {
+        registeredFormationIds.add(id);
+        showToast('Inscription confirmée ! Un e-mail de convocation vous a été envoyé.');
+      }
+      renderHome();
+      renderFormations();
+      renderMemberSpace();
+    }
+
+    function openFormationModal(id) {
+      const f = formations.find(item => item.id === id);
+      if (!f) return;
+      openModal(
+        'Inscription à la formation',
+        f.title,
+        `
+          <p style="font-size: 14px; color: var(--muted); margin: 0 0 18px;">
+            ${f.day} ${f.month} · ${f.time} · ${f.location}
+          </p>
+          <div class="choice-box recommended">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:6px;">
+              <strong>Option 1 : Adhérer à l'UJA 93 (Recommandé)</strong>
+              <span class="tag tag-accent">25 € / an</span>
+            </div>
+            <p style="font-size: 13.5px; color: var(--ink-soft); margin: 0 0 12px;">
+              Accédez gratuitement à cette formation, à toutes les suivantes de l'année et à la bibliothèque de modèles.
+            </p>
+            <button type="button" class="btn btn-primary btn-sm" onclick="closeModal(); navigate('adherer')">Adhérer et m'inscrire</button>
+          </div>
+          <div class="choice-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:6px;">
+              <strong>Option 2 : Payer cette formation seule</strong>
+              <span class="tag">${f.unitPrice} €</span>
+            </div>
+            <p style="font-size: 13.5px; color: var(--ink-soft); margin: 0 0 12px;">
+              Inscription ponctuelle sans adhésion au syndicat, réglée directement en ligne.
+            </p>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal(); showToast('Redirection vers le lien de paiement sécurisé (${f.unitPrice} €).')">
+              Régler ${f.unitPrice} € en ligne
+            </button>
+          </div>
+          <p style="font-size: 13px; color: var(--muted); margin: 14px 0 0; text-align: center;">
+            Déjà adhérent(e) ? <button type="button" class="section-link" style="font-size:13px;" onclick="openLoginModal()">Connectez-vous ici</button>
+          </p>
+        `
+      );
+    }
+
+    function adRowHTML(ad) {
+      return `
+        <div class="ad-row">
+          <div>
+            <span class="tag">${ad.category}</span>
+            <div style="font-size: 12.5px; color: var(--muted); margin-top: 6px;">${ad.date}</div>
+          </div>
+          <div>
+            <h3>${ad.title}</h3>
+            <p class="ad-excerpt">${ad.excerpt}</p>
+            <div class="meta-row"><span>${ad.city} (93)</span></div>
+          </div>
+          <div class="row-action">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="openAdDetail('${ad.id}')">Voir et répondre</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAds() {
+      const q = (document.getElementById('adSearchInput')?.value || '').trim().toLowerCase();
+      const filtered = ads.filter(ad => {
+        const okCat = currentAdCategory === 'toutes' || ad.category === currentAdCategory;
+        const okQuery = !q || (ad.title + ' ' + ad.excerpt + ' ' + ad.city + ' ' + ad.category).toLowerCase().includes(q);
+        return okCat && okQuery;
+      });
+      const list = document.getElementById('adsList');
+      list.innerHTML = filtered.length
+        ? filtered.map(adRowHTML).join('')
+        : '<div style="padding: 32px; text-align: center; color: var(--muted);">Aucune annonce ne correspond à votre recherche.</div>';
+    }
+
+    function filterAds(cat, el) {
+      currentAdCategory = cat;
+      document.querySelectorAll('#adCategoryFilters .filter-pill').forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
+      renderAds();
+    }
+
+    function openAdDetail(id) {
+      const ad = ads.find(a => a.id === id);
+      if (!ad) return;
+      openModal(
+        ad.category + ' · ' + ad.city,
+        ad.title,
+        `
+          <p style="font-size: 14.5px; color: var(--ink); margin: 0 0 12px;">${ad.excerpt}</p>
+          <p style="font-size: 14px; color: var(--ink-soft); margin: 0 0 20px;">${ad.details}</p>
+          <div class="card-muted" style="padding: 16px; margin-bottom: 18px;">
+            <div style="font-size: 12.5px; color: var(--muted);">Contact direct de l'annonceur</div>
+            <div style="font-weight: 600; margin-top: 2px;">${ad.contact}</div>
+          </div>
+          <a href="mailto:${ad.contact}?subject=${encodeURIComponent('Réponse annonce UJA 93 : ' + ad.title)}" class="btn btn-primary" style="width: 100%;" onclick="closeModal()">
+            Répondre par e-mail
+          </a>
+        `
+      );
+    }
+
+    function openPostAdModal() {
+      openModal(
+        'Petites annonces',
+        'Déposer une annonce',
+        `
+          <p style="font-size: 13.5px; color: var(--muted); margin: 0 0 16px;">
+            Votre annonce est vérifiée rapidement par le bureau de l'UJA 93 avant mise en ligne (sans création de compte obligatoire).
+          </p>
+          <form onsubmit="submitNewAd(event)">
+            <div class="form-group">
+              <label class="form-label" for="newAdCat">Catégorie</label>
+              <select class="form-control" id="newAdCat" required>
+                <option>Collaboration</option>
+                <option>Stage</option>
+                <option>Bureau</option>
+                <option>Vacation</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="newAdTitle">Titre de l'annonce</label>
+              <input type="text" class="form-control" id="newAdTitle" placeholder="Ex : Collaboration en droit de la famille à Bobigny" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="newAdCity">Ville</label>
+              <input type="text" class="form-control" id="newAdCity" placeholder="Ex : Bobigny, Montreuil, Saint-Denis..." required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="newAdEmail">E-mail de contact</label>
+              <input type="email" class="form-control" id="newAdEmail" placeholder="contact@cabinet.fr" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="newAdDesc">Description</label>
+              <textarea class="form-control" id="newAdDesc" placeholder="Précisez la matière, la disponibilité et les modalités." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Envoyer l'annonce pour validation</button>
+          </form>
+        `
+      );
+    }
+
+    function submitNewAd(e) {
+      e.preventDefault();
+      closeModal();
+      showToast('Merci ! Votre annonce a été transmise au bureau pour validation.');
+    }
+
+    function renderResources() {
+      const strip = document.getElementById('resourcesStatusStrip');
+      if (isMember) {
+        strip.className = 'info-strip member-strip';
+        strip.innerHTML = `
+          <div><strong>Accès adhérent actif :</strong> vous pouvez télécharger librement tous les guides et modèles ci-dessous.</div>
+        `;
+      } else {
+        strip.className = 'info-strip';
+        strip.innerHTML = `
+          <div><strong>Réservé aux adhérents :</strong> adhérez ou connectez-vous pour télécharger les fichiers Word et PDF.</div>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="openLoginModal()">Connexion</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="navigate('adherer')">Adhérer</button>
+          </div>
+        `;
+      }
+
+      document.getElementById('resourcesGrid').innerHTML = resources.map(r => `
+        <article class="resource-card">
+          <div>
+            <span class="tag">${r.type}</span>
+            <h3 style="margin-top: 10px;">${r.title}</h3>
+            <p>${r.desc}</p>
+          </div>
+          <div class="resource-foot">
+            <span>${r.format}</span>
+            ${
+              isMember
+                ? `<button type="button" class="btn btn-dark btn-sm" onclick="showToast('Téléchargement de « ${r.title.replace(/'/g, "\\'")} » lancé.')">Télécharger</button>`
+                : `<button type="button" class="btn btn-secondary btn-sm" onclick="openLockedResourceModal('${r.title.replace(/'/g, "\\'")}')">Réservé adhérents</button>`
+            }
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openLockedResourceModal(title) {
+      openModal(
+        'Ressource réservée aux adhérents',
+        title,
+        `
+          <p style="font-size: 14.5px; color: var(--ink-soft); margin: 0 0 20px;">
+            Cette ressource est incluse dans l'adhésion annuelle à l'UJA 93 (25 €/an pour les avocats, 10 €/an pour les élèves-avocats).
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <button type="button" class="btn btn-primary" onclick="closeModal(); navigate('adherer')">Adhérer à l'UJA 93</button>
+            <button type="button" class="btn btn-secondary" onclick="openLoginModal()">Je suis déjà adhérent(e)</button>
+          </div>
+        `
+      );
+    }
+
+    function submitSosForm(e) {
+      e.preventDefault();
+      e.target.reset();
+      showToast('Votre demande a bien été transmise à sos-collab@uja93.fr.');
+    }
+
+    function simulateMembershipPayment(label) {
+      openModal(
+        'Paiement sécurisé',
+        'Adhésion ' + label,
+        `
+          <p style="font-size: 14.5px; color: var(--ink-soft); margin: 0 0 18px;">
+            Sur le site réel, ce bouton redirige vers la page de paiement sécurisée (HelloAsso ou Stripe). Dès le paiement validé, votre compte adhérent est activé automatiquement.
+          </p>
+          <button type="button" class="btn btn-primary" style="width: 100%;" onclick="closeModal(); setMemberMode(true); navigate('espace'); showToast('Adhésion simulée : vous êtes maintenant connecté(e) en mode adhérent !')">
+            Simuler le paiement et activer l'accès adhérent
+          </button>
+        `
+      );
+    }
+
+    function openLoginModal() {
+      openModal(
+        'Espace adhérent',
+        'Connexion sans mot de passe',
+        `
+          <p style="font-size: 14px; color: var(--ink-soft); margin: 0 0 18px;">
+            Entrez l'adresse e-mail utilisée lors de votre adhésion pour recevoir un lien de connexion direct.
+          </p>
+          <form onsubmit="event.preventDefault(); closeModal(); setMemberMode(true); showToast('Connexion réussie (mode adhérent activé).')">
+            <div class="form-group">
+              <label class="form-label" for="loginEmail">Adresse e-mail professionnelle</label>
+              <input type="email" class="form-control" id="loginEmail" value="camille.laurent@barreau93.fr" required />
+            </div>
+            <button type="submit" class="btn btn-dark" style="width: 100%;">Recevoir mon lien de connexion</button>
+          </form>
+        `
+      );
+    }
+
+    function renderMemberSpace() {
+      const list = document.getElementById('memberRegistrationsList');
+      const items = formations.filter(f => registeredFormationIds.has(f.id));
+      list.innerHTML = items.length
+        ? items.map(formationRowHTML).join('')
+        : '<div style="padding: 28px; text-align: center; color: var(--muted);">Vous n\'êtes inscrit(e) à aucune formation pour le moment.</div>';
+    }
+
+    function openModal(eyebrow, title, bodyHtml) {
+      document.getElementById('modalEyebrow').textContent = eyebrow;
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = bodyHtml;
+      const backdrop = document.getElementById('modalBackdrop');
+      backdrop.classList.add('open');
+      const closeBtn = backdrop.querySelector('.modal-close');
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 3600);
+    }
+
+    // Initialisation
+    renderHeaderActions();
+    renderHome();
+    renderFormations();
+    renderAds();
+    renderResources();
+    renderMemberSpace();
+  </script>
+</body>
+</html>
