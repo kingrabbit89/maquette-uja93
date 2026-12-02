@@ -1,22 +1,20 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="briques">
+<html lang="fr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UJA 93 · L'union fait la force | Comparateur de styles</title>
+  <title>UJA 93 · L'union fait la force | Barreau de la Seine-Saint-Denis</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
-    /* =====================================================================
-       VARIABLES COMMUNES & THEME 1 (COLLECTIF & BRIQUES - PAR DEFAUT)
-       ===================================================================== */
     :root {
-      --indigo-950: #110D30;
-      --indigo-900: #1A1446;
-      --indigo-800: #261F61;
-      --indigo-700: #352C82;
-      --indigo-100: #E7E4F6;
+      /* Charte officielle UJA 93 : carnet indigo profond + briques vermillon + confort lecture écru */
+      --indigo-950: #0F0B2B;
+      --indigo-900: #181242;
+      --indigo-850: #201954;
+      --indigo-800: #29216B;
+      --indigo-100: #E8E5F5;
       --indigo-50: #F3F2FA;
 
       --brick: #E0361F;
@@ -24,15 +22,14 @@
       --brick-soft: #FDEEEA;
       --brick-border: #F5CBC4;
 
-      --bg: #F4F1EA;
-      --surface: #FCFBF8;
-      --surface-alt: #ECE8DD;
-      --header-bg: rgba(244, 241, 234, 0.92);
-      --ink: #1A1446;
-      --ink-soft: #3F3A60;
-      --muted: #65607E;
-      --border: #DFD9CD;
-      --border-strong: #C9C1B2;
+      --bg: #F5F3EE;
+      --surface: #FFFFFF;
+      --surface-alt: #EEEBE3;
+      --ink: #181242;
+      --ink-soft: #403B61;
+      --muted: #686382;
+      --border: #E2DDD2;
+      --border-strong: #CCC5B8;
 
       --success: #166B44;
       --success-bg: #E8F6EE;
@@ -40,91 +37,15 @@
 
       --radius-sm: 10px;
       --radius-md: 18px;
-      --radius-lg: 26px;
+      --radius-lg: 24px;
       --max-w: 1160px;
 
       --font-display: 'Space Grotesk', sans-serif;
       --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-brand: 'Montserrat', sans-serif;
 
-      --card-border: 1px solid var(--border);
-      --card-shadow: 0 4px 18px rgba(26, 20, 70, 0.05);
-      --card-shadow-hover: 0 12px 30px rgba(26, 20, 70, 0.1);
-      --btn-radius: 999px;
-      --hero-bg: linear-gradient(135deg, #21195C 0%, #15103B 65%, #110D30 100%);
-      --hero-text: #FCFBF8;
-      --hero-muted: #D4D0E8;
-      --accent-card-bg: var(--brick);
-      --accent-card-text: #FFFFFF;
-    }
-
-    /* =====================================================================
-       THEME 2 : AFFICHE GRAPHIQUE (MAGAZINE INDEPENDANT / RISOGRAPHIE)
-       ===================================================================== */
-    [data-theme="affiche"] {
-      --bg: #F7F4EC;
-      --surface: #FFFDF9;
-      --surface-alt: #EDE8DC;
-      --header-bg: rgba(247, 244, 236, 0.96);
-      --ink: #171140;
-      --ink-soft: #312B59;
-      --muted: #5A547A;
-      --border: #171140;
-      --border-strong: #171140;
-
-      --radius-sm: 4px;
-      --radius-md: 6px;
-      --radius-lg: 8px;
-      --btn-radius: 4px;
-
-      --font-display: 'Syne', 'Space Grotesk', sans-serif;
-      --card-border: 2px solid #171140;
-      --card-shadow: 5px 5px 0 #171140;
-      --card-shadow-hover: 8px 8px 0 #E0361F;
-      --hero-bg: #FFFDF9;
-      --hero-text: #171140;
-      --hero-muted: #3A3463;
-      --accent-card-bg: #171140;
-      --accent-card-text: #FFFDF9;
-    }
-
-    /* =====================================================================
-       THEME 3 : INDIGO NUIT (100 % COUVERTURE DU CARNET UJA 93)
-       ===================================================================== */
-    [data-theme="nuit"] {
-      --bg: #120E33;
-      --surface: #1C164A;
-      --surface-alt: #251E5E;
-      --header-bg: rgba(18, 14, 51, 0.92);
-      --ink: #FAF8F4;
-      --ink-soft: #D6D2EC;
-      --muted: #A6A0C8;
-      --border: rgba(255, 255, 255, 0.13);
-      --border-strong: rgba(255, 255, 255, 0.24);
-      --indigo-50: #251E5E;
-      --indigo-100: rgba(255, 255, 255, 0.14);
-      --brick: #EB4028;
-      --brick-hover: #FF553D;
-      --brick-soft: rgba(235, 64, 40, 0.18);
-
-      --success: #5BE3A1;
-      --success-bg: rgba(45, 196, 124, 0.16);
-      --success-border: rgba(91, 227, 161, 0.35);
-
-      --radius-sm: 10px;
-      --radius-md: 18px;
-      --radius-lg: 24px;
-      --btn-radius: 999px;
-
-      --font-display: 'Space Grotesk', sans-serif;
-      --card-border: 1px solid rgba(255, 255, 255, 0.12);
-      --card-shadow: 0 8px 28px rgba(5, 3, 20, 0.35);
-      --card-shadow-hover: 0 14px 36px rgba(5, 3, 20, 0.55);
-      --hero-bg: linear-gradient(135deg, #272066 0%, #1B154B 60%, #15103C 100%);
-      --hero-text: #FAF8F4;
-      --hero-muted: #D2CEEA;
-      --accent-card-bg: linear-gradient(145deg, #EB4028 0%, #C62814 100%);
-      --accent-card-text: #FFFFFF;
+      --card-shadow: 0 4px 18px rgba(24, 18, 66, 0.05);
+      --card-shadow-hover: 0 12px 28px rgba(24, 18, 66, 0.1);
     }
 
     *, *::before, *::after {
@@ -149,20 +70,19 @@
       font-size: 15px;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
-      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     a { color: inherit; text-decoration: none; }
     button, input, select, textarea { font-family: inherit; font-size: inherit; }
     :focus-visible { outline: 2px solid var(--brick); outline-offset: 2px; }
 
-    /* ==================== BARRE DE CONTROLE (STYLES + VISITEUR/ADHERENT) ==================== */
+    /* ==================== BARRE DE TEST VISITEUR / ADHERENT ==================== */
     .demo-bar {
-      background: #0D0A26;
-      color: #E7E5F5;
+      background: var(--indigo-950);
+      color: #D7D3EC;
       font-size: 12.5px;
-      padding: 9px 16px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 7px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
     .demo-bar-inner {
       max-width: var(--max-w);
@@ -171,25 +91,24 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px 18px;
+      gap: 10px;
     }
-    .demo-group {
+    .demo-bar-label {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       gap: 8px;
     }
-    .demo-group-label {
-      font-weight: 600;
-      color: #B4AEE0;
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+    .demo-brick-dot {
+      width: 10px;
+      height: 7px;
+      border-radius: 2px;
+      background: var(--brick);
+      display: inline-block;
+      flex-shrink: 0;
     }
     .demo-toggle {
       display: inline-flex;
-      flex-wrap: wrap;
-      background: rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.1);
       border-radius: 999px;
       padding: 3px;
       gap: 3px;
@@ -206,26 +125,19 @@
       transition: background 0.15s, color 0.15s;
     }
     .demo-toggle button[aria-pressed="true"] {
-      background: #FCFBF8;
-      color: #140F38;
+      background: #FFFFFF;
+      color: var(--indigo-900);
       font-weight: 700;
     }
-    .demo-toggle.style-toggle button[aria-pressed="true"] {
-      background: #E0361F;
-      color: #FFFFFF;
-    }
 
-    /* ==================== EN-TETE PRINCIPAL ==================== */
+    /* ==================== EN-TETE INDIGO PROFOND (ESPRIT CARNET UJA 93) ==================== */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: var(--header-bg);
+      background: rgba(24, 18, 66, 0.96);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-    [data-theme="affiche"] .site-header {
-      border-bottom: 2px solid #171140;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
     .header-inner {
       max-width: var(--max-w);
@@ -260,16 +172,16 @@
     }
     .brand-title {
       font-size: 20px;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      color: var(--ink);
+      font-weight: 400;
+      letter-spacing: 0.07em;
+      color: #FFFFFF;
     }
     .brand-slogan {
       font-size: 8.5px;
-      font-weight: 600;
+      font-weight: 500;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--muted);
+      color: #C2BCE0;
       margin-top: 3px;
     }
 
@@ -281,26 +193,22 @@
     .nav-btn {
       background: transparent;
       border: 0;
-      color: var(--ink-soft);
+      color: #D7D3EC;
       font-size: 14px;
       font-weight: 500;
       padding: 8px 13px;
-      border-radius: var(--radius-sm);
+      border-radius: 999px;
       cursor: pointer;
       transition: background 0.15s, color 0.15s;
     }
     .nav-btn:hover {
-      background: var(--surface-alt);
-      color: var(--ink);
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
     }
     .nav-btn[aria-current="page"] {
-      color: var(--brick);
-      background: var(--brick-soft);
+      background: rgba(224, 54, 31, 0.22);
+      color: #FFFFFF;
       font-weight: 700;
-    }
-    [data-theme="affiche"] .nav-btn[aria-current="page"] {
-      background: #171140;
-      color: #FFFDF9;
     }
 
     .header-actions {
@@ -316,12 +224,12 @@
       justify-content: center;
       gap: 8px;
       padding: 9px 18px;
-      border-radius: var(--btn-radius);
+      border-radius: 999px;
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
       border: 1.5px solid transparent;
-      transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.15s, box-shadow 0.15s;
+      transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.15s;
       white-space: nowrap;
     }
     .btn:active { transform: translateY(1px); }
@@ -333,68 +241,57 @@
       background: var(--brick-hover);
       transform: translateY(-1px);
     }
-    [data-theme="affiche"] .btn-primary {
-      border-color: #171140;
-      box-shadow: 3px 3px 0 #171140;
-    }
-    [data-theme="affiche"] .btn-primary:hover {
-      box-shadow: 5px 5px 0 #171140;
-    }
-
     .btn-indigo {
       background: var(--indigo-900);
-      color: #FCFBF8;
+      color: #FFFFFF;
     }
     .btn-indigo:hover {
       background: var(--indigo-800);
       transform: translateY(-1px);
     }
-    [data-theme="nuit"] .btn-indigo {
-      background: #FCFBF8;
-      color: #140F38;
-    }
-    [data-theme="nuit"] .btn-indigo:hover {
-      background: #E8E4F8;
-    }
-
     .btn-secondary {
       background: var(--surface);
-      color: var(--ink);
+      color: var(--indigo-900);
       border-color: var(--border-strong);
     }
     .btn-secondary:hover {
       background: var(--surface-alt);
-      border-color: var(--ink);
+      border-color: var(--indigo-900);
     }
-    [data-theme="affiche"] .btn-secondary {
-      border: 2px solid #171140;
-      box-shadow: 3px 3px 0 #171140;
-    }
-
     .btn-on-dark {
       background: rgba(255, 255, 255, 0.12);
-      color: #FCFBF8;
-      border-color: rgba(255, 255, 255, 0.32);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.28);
     }
     .btn-on-dark:hover {
-      background: rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.2);
     }
-    [data-theme="affiche"] .btn-on-dark {
-      background: #FFFDF9;
-      color: #171140;
-      border: 2px solid #171140;
-      box-shadow: 3px 3px 0 #171140;
-    }
-
     .btn-ghost {
       background: transparent;
       color: var(--ink-soft);
       padding: 8px 12px;
-      font-weight: 600;
     }
     .btn-ghost:hover {
       background: var(--surface-alt);
       color: var(--ink);
+    }
+    .btn-ghost-dark {
+      background: transparent;
+      color: #E2DFF2;
+      padding: 8px 12px;
+    }
+    .btn-ghost-dark:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+    }
+    .btn-white-pop {
+      background: #FFFFFF;
+      color: var(--indigo-900);
+      width: 100%;
+    }
+    .btn-white-pop:hover {
+      background: #F4F1EA;
+      transform: translateY(-1px);
     }
     .btn-sm { padding: 7px 14px; font-size: 13px; }
     .btn-lg { padding: 12px 24px; font-size: 15px; }
@@ -405,9 +302,9 @@
       gap: 8px;
       padding: 5px 13px 5px 7px;
       border-radius: 999px;
-      background: var(--success-bg);
-      color: var(--success);
-      border: 1px solid var(--success-border);
+      background: rgba(91, 227, 161, 0.16);
+      color: #7CF0B6;
+      border: 1px solid rgba(91, 227, 161, 0.35);
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
@@ -416,35 +313,31 @@
       width: 24px;
       height: 24px;
       border-radius: 50%;
-      background: var(--success);
-      color: #0D0A26;
+      background: #5BE3A1;
+      color: var(--indigo-950);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-size: 11px;
       font-weight: 800;
     }
-    [data-theme="briques"] .member-avatar,
-    [data-theme="affiche"] .member-avatar {
-      color: #FFFFFF;
-    }
 
-    /* Mobile nav */
+    /* Menu mobile */
     .mobile-menu-btn {
       display: none;
-      background: var(--surface);
-      border: 1.5px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       border-radius: var(--radius-sm);
       padding: 7px 12px;
       cursor: pointer;
-      color: var(--ink);
-      font-weight: 700;
+      color: #FFFFFF;
+      font-weight: 600;
       font-size: 13.5px;
     }
     .mobile-drawer {
       display: none;
-      border-top: 1px solid var(--border);
-      background: var(--surface);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      background: var(--indigo-950);
       padding: 12px 20px 18px;
     }
     .mobile-drawer.open { display: block; }
@@ -453,9 +346,10 @@
       width: 100%;
       text-align: left;
       padding: 10px 12px;
+      border-radius: var(--radius-sm);
     }
 
-    /* Conteneur principal */
+    /* ==================== CONTENEUR PRINCIPAL ==================== */
     main {
       max-width: var(--max-w);
       margin: 0 auto;
@@ -464,7 +358,7 @@
     .page-section { display: none; }
     .page-section.active { display: block; }
 
-    /* Typographie moderne */
+    /* Typographie moderne & lisible */
     .eyebrow {
       display: inline-flex;
       align-items: center;
@@ -478,17 +372,17 @@
       margin: 0 0 12px;
     }
     .eyebrow-brick {
-      width: 16px;
-      height: 7px;
+      width: 15px;
+      height: 6px;
       border-radius: 2px;
       background: var(--brick);
       display: inline-block;
     }
     h1, .h1 {
       font-family: var(--font-display);
-      font-size: clamp(32px, 4.8vw, 52px);
+      font-size: clamp(32px, 4.6vw, 50px);
       font-weight: 700;
-      line-height: 1.05;
+      line-height: 1.06;
       letter-spacing: -0.03em;
       color: var(--ink);
       margin: 0 0 16px;
@@ -497,7 +391,7 @@
       font-family: var(--font-display);
       font-size: clamp(23px, 3vw, 32px);
       font-weight: 700;
-      line-height: 1.15;
+      line-height: 1.16;
       letter-spacing: -0.025em;
       color: var(--ink);
       margin: 0;
@@ -519,7 +413,7 @@
       margin: 0;
     }
 
-    /* ==================== GRILLE BENTO « ASSEMBLAGE DE BRIQUES » (ACCUEIL) ==================== */
+    /* ==================== ACCUEIL : GRILLE BRIQUES INDIGO + VERMILLON + ECRU ==================== */
     .bento-hero {
       display: grid;
       grid-template-columns: 1.55fr 1fr;
@@ -529,20 +423,18 @@
     .bento-main {
       position: relative;
       overflow: hidden;
-      background: var(--hero-bg);
-      color: var(--hero-text);
+      background: linear-gradient(140deg, #251D66 0%, #181242 58%, #110D30 100%);
+      color: #FFFFFF;
       border-radius: var(--radius-lg);
-      padding: 42px 40px;
-      border: var(--card-border);
-      box-shadow: var(--card-shadow);
+      padding: 44px 42px;
+      box-shadow: 0 14px 36px rgba(15, 11, 43, 0.16);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
-    .bento-main h1 { color: var(--hero-text); }
-    .bento-main .lede { color: var(--hero-muted); }
-    .bento-main .eyebrow { color: #FF8C7A; }
-    [data-theme="affiche"] .bento-main .eyebrow { color: var(--brick); }
+    .bento-main h1 { color: #FFFFFF; }
+    .bento-main .lede { color: #D7D3EC; }
+    .bento-main .eyebrow { color: #FF9485; }
 
     .hero-bg-bricks {
       position: absolute;
@@ -550,14 +442,9 @@
       bottom: -24px;
       width: 260px;
       height: 230px;
-      opacity: 0.07;
+      opacity: 0.075;
       pointer-events: none;
     }
-    [data-theme="affiche"] .hero-bg-bricks {
-      opacity: 0.08;
-      color: #E0361F !important;
-    }
-
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
@@ -565,24 +452,17 @@
       margin-top: 28px;
     }
 
-    /* Bloc Adhésion « Brique Vermillon » qui claque */
+    /* Carte adhésion vermillon */
     .bento-adhesion {
-      background: var(--accent-card-bg);
-      color: var(--accent-card-text);
+      background: linear-gradient(150deg, #E63B24 0%, #C72914 100%);
+      color: #FFFFFF;
       border-radius: var(--radius-lg);
       padding: 34px 30px;
-      border: var(--card-border);
-      box-shadow: var(--card-shadow);
+      box-shadow: 0 14px 34px rgba(224, 54, 31, 0.22);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 20px;
-      position: relative;
-      overflow: hidden;
-    }
-    .bento-adhesion h2 {
-      color: var(--accent-card-text);
-      font-size: 26px;
     }
     .bento-adhesion-price {
       font-family: var(--font-display);
@@ -596,7 +476,7 @@
       font-size: 16px;
       font-weight: 500;
       letter-spacing: 0;
-      opacity: 0.88;
+      opacity: 0.9;
     }
     .bento-adhesion ul {
       list-style: none;
@@ -611,24 +491,9 @@
       display: flex;
       gap: 9px;
       align-items: flex-start;
-      opacity: 0.95;
-    }
-    .btn-white-pop {
-      background: #FFFFFF;
-      color: #1A1446;
-      width: 100%;
-    }
-    .btn-white-pop:hover {
-      background: #F4F1EA;
-      transform: translateY(-1px);
-    }
-    [data-theme="affiche"] .btn-white-pop {
-      background: #E0361F;
-      color: #FFFFFF;
-      border: 2px solid #FFFDF9;
     }
 
-    /* Deuxième rangée de briques (3 tuiles dynamiques qui s'emboîtent) */
+    /* Rangée 2 : 3 briques claires & reposantes */
     .bento-row-2 {
       display: grid;
       grid-template-columns: 1.15fr 1fr 0.85fr;
@@ -637,7 +502,7 @@
     }
     .bento-tile {
       background: var(--surface);
-      border: var(--card-border);
+      border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 24px 26px;
       box-shadow: var(--card-shadow);
@@ -645,21 +510,19 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
       cursor: pointer;
       text-align: left;
     }
     .bento-tile:hover {
       transform: translateY(-3px);
       box-shadow: var(--card-shadow-hover);
+      border-color: var(--indigo-800);
     }
     .bento-tile-arrow {
       font-weight: 700;
       color: var(--brick);
       font-size: 14px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
     }
     .bento-tile-stat {
       font-family: var(--font-display);
@@ -670,65 +533,53 @@
       letter-spacing: -0.03em;
     }
 
-    /* Ruban graphique signature */
+    /* Ruban discret */
     .motto-ribbon {
-      background: var(--surface-alt);
-      border: var(--card-border);
+      background: var(--indigo-50);
+      border: 1px solid var(--indigo-100);
       border-radius: var(--radius-md);
-      padding: 13px 22px;
+      padding: 13px 24px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px 24px;
       font-family: var(--font-brand);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--ink);
+      color: var(--indigo-900);
       margin-top: 8px;
     }
-    [data-theme="affiche"] .motto-ribbon {
-      background: #E0361F;
-      color: #FFFFFF;
-      box-shadow: 4px 4px 0 #171140;
-    }
-    .ribbon-sep {
-      color: var(--brick);
-    }
-    [data-theme="affiche"] .ribbon-sep {
-      color: #171140;
-    }
+    .ribbon-sep { color: var(--brick); }
 
-    /* Bandeau d'en-tête pour les sous-pages */
+    /* En-tête de sous-page indigo chic */
     .subpage-hero {
       position: relative;
       overflow: hidden;
-      background: var(--hero-bg);
-      color: var(--hero-text);
-      border: var(--card-border);
+      background: linear-gradient(135deg, #241C62 0%, #181242 70%, #120D33 100%);
+      color: #FFFFFF;
       border-radius: var(--radius-lg);
       padding: 34px 38px;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
       gap: 24px;
       flex-wrap: wrap;
-      box-shadow: var(--card-shadow);
+      box-shadow: 0 10px 26px rgba(15, 11, 43, 0.12);
     }
-    .subpage-hero .eyebrow { color: #FF8C7A; margin-bottom: 8px; }
-    [data-theme="affiche"] .subpage-hero .eyebrow { color: var(--brick); }
-    .subpage-hero h1 { color: var(--hero-text); font-size: clamp(28px, 4vw, 42px); margin-bottom: 8px; }
-    .subpage-hero .lede { color: var(--hero-muted); font-size: 15.5px; }
+    .subpage-hero .eyebrow { color: #FF9485; margin-bottom: 8px; }
+    .subpage-hero h1 { color: #FFFFFF; font-size: clamp(28px, 4vw, 40px); margin-bottom: 8px; }
+    .subpage-hero .lede { color: #D7D3EC; font-size: 15.5px; }
     .subpage-bricks {
       position: absolute;
       right: 14px;
       top: -12px;
       width: 190px;
       height: 170px;
-      opacity: 0.07;
+      opacity: 0.075;
       pointer-events: none;
     }
 
@@ -753,10 +604,10 @@
     }
     .section-link:hover { text-decoration: underline; }
 
-    /* Listes éditoriales */
+    /* Listes claires & reposantes pour les yeux */
     .editorial-list {
       background: var(--surface);
-      border: var(--card-border);
+      border: 1px solid var(--border);
       border-radius: var(--radius-md);
       overflow: hidden;
       box-shadow: var(--card-shadow);
@@ -771,7 +622,7 @@
       transition: background 0.15s;
     }
     .list-row:last-child { border-bottom: 0; }
-    .list-row:hover { background: var(--surface-alt); }
+    .list-row:hover { background: #FAF9F6; }
     .date-tile {
       background: var(--indigo-50);
       border: 1px solid var(--indigo-100);
@@ -781,17 +632,12 @@
       text-align: center;
       line-height: 1.15;
     }
-    [data-theme="affiche"] .date-tile {
-      background: #FFFDF9;
-      border: 2px solid #171140;
-      border-top: 4px solid #E0361F;
-    }
     .date-day {
       display: block;
       font-family: var(--font-display);
       font-size: 26px;
       font-weight: 700;
-      color: var(--ink);
+      color: var(--indigo-900);
     }
     .date-month {
       display: block;
@@ -819,21 +665,11 @@
       font-size: 11.5px;
       font-weight: 700;
       background: var(--indigo-50);
-      color: var(--ink);
-    }
-    [data-theme="affiche"] .tag {
-      border-radius: 3px;
-      border: 1.5px solid #171140;
-      background: #F7F4EC;
+      color: var(--indigo-900);
     }
     .tag-accent {
       background: var(--brick-soft);
       color: var(--brick);
-    }
-    [data-theme="affiche"] .tag-accent {
-      background: #E0361F;
-      color: #FFFFFF;
-      border-color: #171140;
     }
     .tag-success {
       background: var(--success-bg);
@@ -864,22 +700,22 @@
       border: 1.5px solid var(--border-strong);
       color: var(--ink-soft);
       padding: 7px 14px;
-      border-radius: var(--btn-radius);
+      border-radius: 999px;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s;
     }
-    .filter-pill:hover { border-color: var(--ink); color: var(--ink); }
+    .filter-pill:hover { border-color: var(--indigo-900); color: var(--indigo-900); }
     .filter-pill.active {
-      background: var(--ink);
-      color: var(--bg);
-      border-color: var(--ink);
+      background: var(--indigo-900);
+      color: #FFFFFF;
+      border-color: var(--indigo-900);
     }
     .search-input {
       background: var(--surface);
       border: 1.5px solid var(--border-strong);
-      border-radius: var(--btn-radius);
+      border-radius: 999px;
       padding: 8px 16px;
       font-size: 14px;
       color: var(--ink);
@@ -889,7 +725,7 @@
     /* Bandeau d'information tarifaire */
     .info-strip {
       background: var(--surface);
-      border: var(--card-border);
+      border: 1px solid var(--border);
       border-left: 5px solid var(--brick);
       border-radius: var(--radius-md);
       padding: 15px 20px;
@@ -901,10 +737,11 @@
       flex-wrap: wrap;
       font-size: 14px;
       color: var(--ink);
+      box-shadow: var(--card-shadow);
     }
     .info-strip.member-strip {
       background: var(--success-bg);
-      color: var(--success);
+      color: #134E32;
       border-color: var(--success-border);
       border-left: 5px solid var(--success);
     }
@@ -920,7 +757,7 @@
       transition: background 0.15s;
     }
     .ad-row:last-child { border-bottom: 0; }
-    .ad-row:hover { background: var(--surface-alt); }
+    .ad-row:hover { background: #FAF9F6; }
     .ad-excerpt { font-size: 14px; color: var(--ink-soft); margin: 4px 0 0; }
 
     /* Grille 2 colonnes */
@@ -932,14 +769,14 @@
     }
     .card {
       background: var(--surface);
-      border: var(--card-border);
+      border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 28px;
       box-shadow: var(--card-shadow);
     }
     .card-muted {
       background: var(--surface-alt);
-      border: var(--card-border);
+      border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 24px;
     }
@@ -954,7 +791,7 @@
       width: 28px;
       height: 24px;
       border-radius: 5px;
-      background: var(--brick);
+      background: var(--indigo-900);
       color: #FFFFFF;
       font-size: 12px;
       font-weight: 800;
@@ -976,20 +813,17 @@
     }
     .form-control {
       width: 100%;
-      background: var(--bg);
+      background: #FFFFFF;
       border: 1.5px solid var(--border-strong);
       border-radius: var(--radius-sm);
       padding: 10px 13px;
       color: var(--ink);
       font-size: 14.5px;
     }
-    [data-theme="briques"] .form-control,
-    [data-theme="affiche"] .form-control {
-      background: #FFFFFF;
-    }
     .form-control:focus {
-      border-color: var(--brick);
+      border-color: var(--indigo-900);
       outline: none;
+      box-shadow: 0 0 0 3px rgba(24, 18, 66, 0.12);
     }
     textarea.form-control { min-height: 120px; resize: vertical; }
     .checkbox-row {
@@ -1010,7 +844,7 @@
     }
     .resource-card {
       background: var(--surface);
-      border: var(--card-border);
+      border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 24px;
       display: flex;
@@ -1044,7 +878,7 @@
     }
     .pricing-card {
       background: var(--surface);
-      border: var(--card-border);
+      border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 28px;
       display: flex;
@@ -1054,13 +888,14 @@
       box-shadow: var(--card-shadow);
     }
     .pricing-card.featured {
-      border: 2px solid var(--brick);
+      border: 2px solid var(--indigo-900);
+      border-top: 5px solid var(--brick);
     }
     .pricing-amount {
       font-family: var(--font-display);
       font-size: 46px;
       font-weight: 700;
-      color: var(--ink);
+      color: var(--indigo-900);
       line-height: 1;
       letter-spacing: -0.03em;
       margin: 12px 0 6px;
@@ -1086,7 +921,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(12, 9, 36, 0.7);
+      background: rgba(15, 11, 43, 0.65);
       display: none;
       align-items: center;
       justify-content: center;
@@ -1101,10 +936,9 @@
       max-width: 540px;
       width: 100%;
       padding: 28px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 24px 60px rgba(15, 11, 43, 0.35);
       max-height: 90vh;
       overflow-y: auto;
-      border: var(--card-border);
       border-top: 5px solid var(--brick);
     }
     .modal-head {
@@ -1121,7 +955,7 @@
       height: 34px;
       border-radius: 50%;
       cursor: pointer;
-      color: var(--ink);
+      color: var(--indigo-900);
       font-size: 20px;
       line-height: 1;
       flex-shrink: 0;
@@ -1131,10 +965,11 @@
       border-radius: var(--radius-md);
       padding: 16px 18px;
       margin-bottom: 12px;
-      background: var(--bg);
+      background: #FAF9F6;
     }
     .choice-box.recommended {
       border: 2px solid var(--brick);
+      background: #FFFFFF;
     }
 
     /* Toast */
@@ -1142,13 +977,13 @@
       position: fixed;
       bottom: 24px;
       right: 24px;
-      background: #140F38;
-      color: #FCFBF8;
+      background: var(--indigo-900);
+      color: #FFFFFF;
       padding: 13px 18px;
       border-radius: var(--radius-sm);
       border-left: 4px solid var(--brick);
       font-size: 14px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 12px 28px rgba(15, 11, 43, 0.3);
       opacity: 0;
       transform: translateY(10px);
       pointer-events: none;
@@ -1158,9 +993,9 @@
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
-    /* Footer */
+    /* Pied de page indigo profond */
     footer {
-      background: #0E0B29;
+      background: var(--indigo-950);
       color: #CFCBE3;
       padding: 52px 20px 32px;
       font-size: 14px;
@@ -1176,7 +1011,7 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
     .footer-brand { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
-    .footer-title { color: #FCFBF8; font-weight: 700; margin-bottom: 12px; font-size: 14px; }
+    .footer-title { color: #FFFFFF; font-weight: 700; margin-bottom: 12px; font-size: 14px; }
     .footer-links { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
     .footer-links button, .footer-links a {
       background: none; border: 0; padding: 0; color: #C7C3DD; cursor: pointer; font-size: 14px; text-align: left;
@@ -1240,29 +1075,21 @@
     </defs>
   </svg>
 
-  <!-- Barre interactive : 3 styles + bascule Visiteur / Adhérent -->
-  <div class="demo-bar" role="region" aria-label="Comparateur de styles et de profils">
+  <!-- Barre de démonstration Visiteur / Adhérent -->
+  <div class="demo-bar" role="region" aria-label="Simulateur de vue de la maquette">
     <div class="demo-bar-inner">
-      <div class="demo-group">
-        <span class="demo-group-label">Style :</span>
-        <div class="demo-toggle style-toggle" role="group" aria-label="Choisir une direction graphique">
-          <button type="button" id="btnThemeBriques" aria-pressed="true" onclick="setTheme('briques')">1. Collectif &amp; briques</button>
-          <button type="button" id="btnThemeAffiche" aria-pressed="false" onclick="setTheme('affiche')">2. Affiche graphique</button>
-          <button type="button" id="btnThemeNuit" aria-pressed="false" onclick="setTheme('nuit')">3. Indigo nuit</button>
-        </div>
+      <div class="demo-bar-label">
+        <span class="demo-brick-dot" aria-hidden="true"></span>
+        <span><strong>Maquette interactive UJA 93</strong> : testez la vue visiteur et la vue adhérent</span>
       </div>
-
-      <div class="demo-group">
-        <span class="demo-group-label">Profil :</span>
-        <div class="demo-toggle" role="group" aria-label="Changer de statut">
-          <button type="button" id="btnModeVisitor" aria-pressed="true" onclick="setMemberMode(false)">Visiteur</button>
-          <button type="button" id="btnModeMember" aria-pressed="false" onclick="setMemberMode(true)">Adhérent connecté</button>
-        </div>
+      <div class="demo-toggle" role="group" aria-label="Changer de statut">
+        <button type="button" id="btnModeVisitor" aria-pressed="true" onclick="setMemberMode(false)">Vue visiteur</button>
+        <button type="button" id="btnModeMember" aria-pressed="false" onclick="setMemberMode(true)">Vue adhérent connecté</button>
       </div>
     </div>
   </div>
 
-  <!-- En-tête du site -->
+  <!-- En-tête indigo profond (fidèle au carnet UJA 93) -->
   <header class="site-header">
     <div class="header-inner">
       <button type="button" class="brand" onclick="navigate('accueil')" aria-label="Retour à l'accueil UJA 93">
@@ -1300,10 +1127,10 @@
 
   <main>
 
-    <!-- ==================== PAGE 1 : ACCUEIL (BENTO BRIQUES) ==================== -->
+    <!-- ==================== PAGE 1 : ACCUEIL ==================== -->
     <section id="page-accueil" class="page-section active" aria-labelledby="hero-title">
 
-      <!-- Rangée 1 : Grand bloc manifeste + Bloc rouge brique Adhésion -->
+      <!-- Rangée 1 : Grand bloc indigo + Bloc rouge brique Adhésion -->
       <div class="bento-hero">
         <div class="bento-main">
           <svg class="hero-bg-bricks" style="color: #FFFFFF;" aria-hidden="true">
@@ -1324,11 +1151,11 @@
 
         <aside class="bento-adhesion" aria-label="Adhésion UJA 93">
           <div>
-            <div style="font-family: var(--font-brand); font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.9;">
+            <div style="font-family: var(--font-brand); font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.92;">
               Adhésion 2026
             </div>
             <div class="bento-adhesion-price">25 € <span>/ an</span></div>
-            <div style="font-size: 13.5px; opacity: 0.9;">10 € pour les élèves-avocats</div>
+            <div style="font-size: 13.5px; opacity: 0.92;">10 € pour les élèves-avocats</div>
             <ul>
               <li><span>✓</span><span><strong>Formations gratuites</strong> toute l'année (Bobigny &amp; visio)</span></li>
               <li><span>✓</span><span><strong>Modèles et guides</strong> prêts à l'emploi débloqués</span></li>
@@ -1339,7 +1166,7 @@
         </aside>
       </div>
 
-      <!-- Rangée 2 : 3 briques interactives -->
+      <!-- Rangée 2 : 3 briques claires -->
       <div class="bento-row-2">
         <button type="button" class="bento-tile" onclick="navigate('formations')">
           <div>
@@ -1380,7 +1207,7 @@
         <span>Barreau de Bobigny</span>
       </div>
 
-      <!-- Prochaines formations (liste complète rapide) -->
+      <!-- Prochaines formations -->
       <div class="section-block">
         <div class="section-head">
           <div>
@@ -1676,7 +1503,7 @@
 
   </main>
 
-  <!-- Pied de page -->
+  <!-- Pied de page indigo profond -->
   <footer>
     <div class="footer-inner">
       <div>
@@ -1685,7 +1512,7 @@
             <use href="#uja-bricks" />
           </svg>
           <div style="font-family: var(--font-brand); line-height: 1.1;">
-            <div style="font-size: 21px; font-weight: 500; letter-spacing: 0.06em; color: #FCFBF8;">UJA 93</div>
+            <div style="font-size: 21px; font-weight: 400; letter-spacing: 0.07em; color: #FFFFFF;">UJA 93</div>
             <div style="font-size: 9px; letter-spacing: 0.16em; color: #B8B2D4; margin-top: 3px;">L'UNION FAIT LA FORCE</div>
           </div>
         </div>
@@ -1870,13 +1697,6 @@
     let currentAdCategory = 'toutes';
     let currentPage = 'accueil';
 
-    function setTheme(theme) {
-      document.documentElement.setAttribute('data-theme', theme);
-      document.getElementById('btnThemeBriques').setAttribute('aria-pressed', String(theme === 'briques'));
-      document.getElementById('btnThemeAffiche').setAttribute('aria-pressed', String(theme === 'affiche'));
-      document.getElementById('btnThemeNuit').setAttribute('aria-pressed', String(theme === 'nuit'));
-    }
-
     function setMemberMode(member) {
       isMember = member;
       document.getElementById('btnModeVisitor').setAttribute('aria-pressed', String(!member));
@@ -1925,7 +1745,7 @@
         `;
       } else {
         container.innerHTML = `
-          <button type="button" class="btn btn-ghost btn-sm" onclick="openLoginModal()">Connexion</button>
+          <button type="button" class="btn btn-ghost-dark btn-sm" onclick="openLoginModal()">Connexion</button>
           <button type="button" class="btn btn-primary btn-sm" onclick="navigate('adherer')">Adhérer</button>
         `;
       }
