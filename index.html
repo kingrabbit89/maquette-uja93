@@ -3,33 +3,49 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UJA Seine-Saint-Denis (Barreau de Bobigny) | Maquette interactive</title>
+  <title>UJA 93 · L'union fait la force | Barreau de la Seine-Saint-Denis</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #F6F4EF;
+      /* Charte officielle UJA 93 (carnet indigo, briques vermillon, tote bag écru) */
+      --indigo-950: #110D30;
+      --indigo-900: #1A1446;
+      --indigo-800: #251E5E;
+      --indigo-700: #342B7A;
+      --indigo-100: #ECEAF7;
+      --indigo-50: #F4F3FA;
+
+      --brick: #DC341E;
+      --brick-hover: #BD2815;
+      --brick-soft: #FDF0EE;
+      --brick-border: #F5CFC9;
+
+      --bg: #F5F2EB;
       --surface: #FCFBF8;
-      --surface-muted: #EFECE4;
-      --ink: #141E2E;
-      --ink-soft: #3D4756;
-      --muted: #66707F;
+      --surface-warm: #EFECE3;
+      --ink: #1A1446;
+      --ink-soft: #3D385C;
+      --muted: #65607D;
       --border: #E2DDD2;
       --border-strong: #CCC5B7;
-      --accent: #B43030;
-      --accent-hover: #962525;
-      --accent-soft: #F9ECEC;
-      --navy: #141E2E;
-      --navy-hover: #213047;
-      --success: #1F6E4A;
+
+      --success: #1B6B46;
       --success-bg: #EBF6F0;
+      --success-border: #C3E3D1;
+
       --radius-sm: 8px;
       --radius-md: 14px;
-      --radius-lg: 20px;
-      --max-w: 1120px;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --radius-lg: 22px;
+      --max-w: 1140px;
+
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-brand: 'Montserrat', sans-serif;
       --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+
+      --shadow-card: 0 2px 10px rgba(26, 20, 70, 0.05), 0 1px 2px rgba(26, 20, 70, 0.04);
+      --shadow-float: 0 14px 36px rgba(17, 13, 48, 0.16);
     }
 
     *, *::before, *::after {
@@ -69,16 +85,17 @@
     }
 
     :focus-visible {
-      outline: 2px solid var(--accent);
+      outline: 2px solid var(--brick);
       outline-offset: 2px;
     }
 
-    /* Bandeau de démonstration (pour tester Visiteur vs Adhérent) */
+    /* Bandeau de démonstration (Visiteur vs Adhérent) */
     .demo-bar {
-      background: var(--navy);
-      color: #F4F2EC;
+      background: var(--indigo-950);
+      color: #E7E5F2;
       font-size: 13px;
       padding: 8px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
     .demo-bar-inner {
       max-width: var(--max-w);
@@ -92,15 +109,16 @@
     .demo-bar-label {
       display: flex;
       align-items: center;
-      gap: 8px;
-      color: #D2D7DF;
+      gap: 9px;
+      color: #CFCBE3;
     }
-    .demo-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #E06C6C;
+    .demo-brick-dot {
+      width: 10px;
+      height: 7px;
+      border-radius: 2px;
+      background: var(--brick);
       display: inline-block;
+      flex-shrink: 0;
     }
     .demo-toggle {
       display: inline-flex;
@@ -112,8 +130,8 @@
     .demo-toggle button {
       border: 0;
       background: transparent;
-      color: #D2D7DF;
-      padding: 4px 12px;
+      color: #D5D1E8;
+      padding: 4px 13px;
       border-radius: 999px;
       cursor: pointer;
       font-size: 12.5px;
@@ -122,7 +140,7 @@
     }
     .demo-toggle button[aria-pressed="true"] {
       background: #FCFBF8;
-      color: var(--navy);
+      color: var(--indigo-900);
       font-weight: 600;
     }
 
@@ -131,18 +149,18 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(246, 244, 239, 0.94);
-      backdrop-filter: blur(8px);
+      background: rgba(245, 242, 235, 0.94);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
     .header-inner {
       max-width: var(--max-w);
       margin: 0 auto;
-      padding: 14px 20px;
+      padding: 13px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 18px;
     }
     .brand {
       display: flex;
@@ -154,41 +172,37 @@
       padding: 0;
       text-align: left;
     }
-    .brand-mark {
-      font-weight: 800;
-      font-size: 21px;
-      letter-spacing: -0.04em;
-      color: var(--navy);
-      display: inline-flex;
-      align-items: baseline;
+    .brand-logo-svg {
+      width: 40px;
+      height: 36px;
+      flex-shrink: 0;
+      display: block;
     }
-    .brand-mark span {
-      color: var(--accent);
-    }
-    .brand-sep {
-      width: 1px;
-      height: 24px;
-      background: var(--border-strong);
-    }
-    .brand-sub {
+    .brand-wordmark {
       display: flex;
       flex-direction: column;
-      line-height: 1.2;
+      line-height: 1.05;
+      font-family: var(--font-brand);
     }
-    .brand-sub strong {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--ink);
+    .brand-title {
+      font-size: 20px;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      color: var(--indigo-900);
     }
-    .brand-sub small {
-      font-size: 11px;
+    .brand-slogan {
+      font-size: 8.5px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
       color: var(--muted);
+      margin-top: 3px;
     }
 
     .main-nav {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
     }
     .nav-btn {
       background: transparent;
@@ -196,18 +210,19 @@
       color: var(--ink-soft);
       font-size: 14px;
       font-weight: 500;
-      padding: 8px 12px;
+      padding: 8px 13px;
       border-radius: var(--radius-sm);
       cursor: pointer;
       transition: background 0.15s, color 0.15s;
+      position: relative;
     }
     .nav-btn:hover {
-      background: var(--surface-muted);
-      color: var(--ink);
+      background: var(--surface-warm);
+      color: var(--indigo-900);
     }
     .nav-btn[aria-current="page"] {
-      color: var(--accent);
-      background: var(--accent-soft);
+      color: var(--brick);
+      background: var(--brick-soft);
       font-weight: 600;
     }
 
@@ -223,52 +238,66 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 9px 16px;
+      padding: 9px 18px;
       border-radius: 999px;
       font-size: 14px;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
       border: 1px solid transparent;
-      transition: background 0.15s, border-color 0.15s, color 0.15s;
+      transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.15s;
       white-space: nowrap;
     }
+    .btn:active {
+      transform: translateY(1px);
+    }
     .btn-primary {
-      background: var(--accent);
+      background: var(--brick);
       color: #FFFFFF;
     }
     .btn-primary:hover {
-      background: var(--accent-hover);
+      background: var(--brick-hover);
     }
-    .btn-dark {
-      background: var(--navy);
+    .btn-indigo {
+      background: var(--indigo-900);
       color: #FCFBF8;
     }
-    .btn-dark:hover {
-      background: var(--navy-hover);
+    .btn-indigo:hover {
+      background: var(--indigo-800);
     }
     .btn-secondary {
       background: var(--surface);
-      color: var(--ink);
+      color: var(--indigo-900);
       border-color: var(--border-strong);
     }
     .btn-secondary:hover {
-      background: var(--surface-muted);
+      background: var(--surface-warm);
+      border-color: var(--indigo-900);
+    }
+    .btn-on-dark {
+      background: rgba(255, 255, 255, 0.1);
+      color: #FCFBF8;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    .btn-on-dark:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.5);
     }
     .btn-ghost {
       background: transparent;
       color: var(--ink-soft);
       padding: 8px 12px;
+      font-weight: 500;
     }
     .btn-ghost:hover {
-      background: var(--surface-muted);
-      color: var(--ink);
+      background: var(--surface-warm);
+      color: var(--indigo-900);
     }
     .btn-sm {
       padding: 7px 14px;
       font-size: 13px;
     }
     .btn-lg {
-      padding: 12px 22px;
+      padding: 12px 24px;
       font-size: 15px;
     }
 
@@ -276,11 +305,11 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 12px 6px 8px;
+      padding: 5px 13px 5px 7px;
       border-radius: 999px;
       background: var(--success-bg);
       color: var(--success);
-      border: 1px solid #C6E3D2;
+      border: 1px solid var(--success-border);
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
@@ -304,9 +333,11 @@
       background: var(--surface);
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm);
-      padding: 7px 10px;
+      padding: 7px 12px;
       cursor: pointer;
-      color: var(--ink);
+      color: var(--indigo-900);
+      font-weight: 600;
+      font-size: 13.5px;
     }
     .mobile-drawer {
       display: none;
@@ -328,7 +359,7 @@
     main {
       max-width: var(--max-w);
       margin: 0 auto;
-      padding: 40px 20px 80px;
+      padding: 32px 20px 84px;
     }
     .page-section {
       display: none;
@@ -339,29 +370,40 @@
 
     /* Typographie éditoriale */
     .eyebrow {
-      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-brand);
+      font-size: 11.5px;
       font-weight: 600;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 12px;
+      color: var(--brick);
+      margin: 0 0 12px;
+    }
+    .eyebrow-brick {
+      width: 14px;
+      height: 6px;
+      border-radius: 2px;
+      background: var(--brick);
+      display: inline-block;
     }
     h1, .h1 {
       font-family: var(--font-serif);
-      font-size: clamp(32px, 5vw, 50px);
+      font-size: clamp(32px, 4.8vw, 48px);
       font-weight: 500;
       line-height: 1.1;
       letter-spacing: -0.02em;
-      color: var(--ink);
-      margin: 0 0 18px;
+      color: var(--indigo-900);
+      margin: 0 0 16px;
     }
     h2, .h2 {
       font-family: var(--font-serif);
-      font-size: clamp(24px, 3.2vw, 32px);
+      font-size: clamp(24px, 3.2vw, 33px);
       font-weight: 500;
-      line-height: 1.2;
+      line-height: 1.18;
       letter-spacing: -0.015em;
-      color: var(--ink);
+      color: var(--indigo-900);
       margin: 0;
     }
     h3 {
@@ -369,24 +411,60 @@
       font-weight: 600;
       line-height: 1.35;
       margin: 0 0 6px;
-      color: var(--ink);
+      color: var(--indigo-900);
     }
     .lede {
-      font-size: 17px;
+      font-size: 16.5px;
       line-height: 1.65;
       color: var(--ink-soft);
       max-width: 620px;
       margin: 0;
     }
 
-    /* Hero accueil */
-    .hero {
+    /* ==================== HERO SIGNATURE (INSPIRATION CARNET INDIGO & BRIQUES) ==================== */
+    .hero-panel {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1E1752 0%, #15103B 58%, #110D30 100%);
+      color: #FCFBF8;
+      border-radius: var(--radius-lg);
+      padding: 46px 44px;
+      box-shadow: var(--shadow-float);
       display: grid;
-      grid-template-columns: 1.35fr 0.85fr;
+      grid-template-columns: 1.3fr 0.88fr;
       gap: 40px;
       align-items: center;
-      padding: 20px 0 52px;
-      border-bottom: 1px solid var(--border);
+    }
+    .hero-bg-bricks {
+      position: absolute;
+      right: -30px;
+      top: -24px;
+      width: 340px;
+      height: 310px;
+      opacity: 0.06;
+      pointer-events: none;
+    }
+    .hero-accent-line {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 6px;
+      background: var(--brick);
+    }
+    .hero-panel .eyebrow {
+      color: #F49385;
+    }
+    .hero-panel .eyebrow-brick {
+      background: var(--brick);
+    }
+    .hero-panel h1 {
+      color: #FCFBF8;
+      margin-bottom: 18px;
+    }
+    .hero-panel .lede {
+      color: #D7D4E8;
+      font-size: 16.5px;
     }
     .hero-actions {
       display: flex;
@@ -394,91 +472,165 @@
       gap: 12px;
       margin-top: 28px;
     }
-    .hero-note {
-      margin-top: 16px;
+    .hero-motto {
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.13);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
       font-size: 13px;
-      color: var(--muted);
+      color: #B9B4D4;
+    }
+    .hero-motto strong {
+      color: #FCFBF8;
+      font-family: var(--font-brand);
+      letter-spacing: 0.08em;
+      font-weight: 500;
     }
 
+    /* Carte adhésion sur le hero (ton papier écru du tote bag pour un contraste chic) */
     .hero-card {
-      background: var(--navy);
-      color: #F4F2EC;
-      border-radius: var(--radius-lg);
+      position: relative;
+      z-index: 1;
+      background: var(--surface);
+      color: var(--indigo-900);
+      border-radius: var(--radius-md);
       padding: 28px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+      border-top: 4px solid var(--brick);
     }
     .hero-card-eyebrow {
+      font-family: var(--font-brand);
       font-size: 11px;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #E3A0A0;
-      font-weight: 600;
-      margin-bottom: 10px;
+      letter-spacing: 0.12em;
+      color: var(--brick);
+      font-weight: 700;
+      margin-bottom: 8px;
     }
     .hero-card h2 {
-      color: #FCFBF8;
-      font-size: 24px;
+      color: var(--indigo-900);
+      font-size: 23px;
       margin-bottom: 14px;
     }
     .hero-card ul {
       list-style: none;
       padding: 0;
-      margin: 0 0 22px;
+      margin: 0 0 20px;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
     .hero-card li {
       font-size: 14px;
-      color: #DDE1E8;
+      color: var(--ink-soft);
       display: flex;
       gap: 10px;
       align-items: flex-start;
     }
-    .check-icon {
-      color: #E3A0A0;
+    .check-brick {
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      background: var(--brick-soft);
+      color: var(--brick);
       font-weight: 700;
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
+      margin-top: 2px;
     }
     .hero-card-footer {
       padding-top: 16px;
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      border-top: 1px solid var(--border);
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       gap: 12px;
     }
     .price-tag {
       font-family: var(--font-serif);
-      font-size: 28px;
-      color: #FCFBF8;
+      font-size: 32px;
+      font-weight: 600;
+      color: var(--indigo-900);
+      line-height: 1;
     }
     .price-tag span {
+      display: block;
       font-family: var(--font-sans);
-      font-size: 13px;
-      color: #B9C1CE;
+      font-size: 12.5px;
+      font-weight: 400;
+      color: var(--muted);
+      margin-top: 3px;
     }
 
-    /* En-têtes de section */
-    .section-block {
-      padding: 48px 0;
-      border-bottom: 1px solid var(--border);
+    /* Bandeau d'en-tête pour les sous-pages (rappelle l'identité UJA 93 sans surcharge) */
+    .subpage-hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1E1752 0%, #15103B 100%);
+      color: #FCFBF8;
+      border-radius: var(--radius-lg);
+      padding: 34px 38px;
+      margin-bottom: 30px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-card);
     }
-    .section-block:last-child {
-      border-bottom: 0;
-      padding-bottom: 0;
+    .subpage-hero::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 5px;
+      background: var(--brick);
+    }
+    .subpage-hero .eyebrow {
+      color: #F49385;
+      margin-bottom: 8px;
+    }
+    .subpage-hero h1 {
+      color: #FCFBF8;
+      font-size: clamp(28px, 4vw, 40px);
+      margin-bottom: 10px;
+    }
+    .subpage-hero .lede {
+      color: #D5D1E8;
+      font-size: 15.5px;
+    }
+    .subpage-bricks {
+      position: absolute;
+      right: 16px;
+      top: -12px;
+      width: 190px;
+      height: 170px;
+      opacity: 0.065;
+      pointer-events: none;
+    }
+
+    /* Sections de l'accueil */
+    .section-block {
+      padding: 50px 0 0;
     }
     .section-head {
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
       flex-wrap: wrap;
     }
     .section-link {
       font-size: 14px;
-      font-weight: 500;
-      color: var(--accent);
+      font-weight: 600;
+      color: var(--brick);
       background: none;
       border: 0;
       cursor: pointer;
@@ -494,11 +646,12 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       overflow: hidden;
+      box-shadow: var(--shadow-card);
     }
     .list-row {
       display: grid;
-      grid-template-columns: 110px 1fr auto;
-      gap: 20px;
+      grid-template-columns: 96px 1fr auto;
+      gap: 22px;
       align-items: center;
       padding: 20px 24px;
       border-bottom: 1px solid var(--border);
@@ -508,31 +661,38 @@
       border-bottom: 0;
     }
     .list-row:hover {
-      background: #FAF8F3;
+      background: #FAF8F4;
     }
-    .date-box {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.2;
+    .date-tile {
+      background: var(--indigo-50);
+      border: 1px solid var(--indigo-100);
+      border-top: 3px solid var(--brick);
+      border-radius: var(--radius-sm);
+      padding: 10px 8px;
+      text-align: center;
+      line-height: 1.15;
     }
     .date-day {
+      display: block;
       font-family: var(--font-serif);
       font-size: 26px;
       font-weight: 600;
-      color: var(--ink);
+      color: var(--indigo-900);
     }
     .date-month {
-      font-size: 12px;
+      display: block;
+      font-size: 11px;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       color: var(--muted);
+      margin-top: 2px;
     }
     .meta-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px 14px;
+      gap: 8px 12px;
       font-size: 13px;
       color: var(--muted);
       margin-top: 6px;
@@ -540,16 +700,16 @@
     .tag {
       display: inline-flex;
       align-items: center;
-      padding: 2px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
       font-size: 11.5px;
       font-weight: 600;
-      background: var(--surface-muted);
-      color: var(--ink-soft);
+      background: var(--indigo-50);
+      color: var(--indigo-800);
     }
     .tag-accent {
-      background: var(--accent-soft);
-      color: var(--accent);
+      background: var(--brick-soft);
+      color: var(--brick);
     }
     .tag-success {
       background: var(--success-bg);
@@ -575,31 +735,20 @@
     .sos-banner {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
+      border-left: 5px solid var(--brick);
       border-radius: var(--radius-md);
-      padding: 28px 32px;
+      padding: 30px 34px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 28px;
       flex-wrap: wrap;
+      box-shadow: var(--shadow-card);
     }
     .sos-banner p {
       margin: 8px 0 0;
       color: var(--ink-soft);
       max-width: 640px;
-    }
-
-    /* En-tête de sous-page */
-    .page-header {
-      padding: 12px 0 32px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 32px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
     }
 
     /* Filtres */
@@ -609,7 +758,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
     .filter-pills {
       display: flex;
@@ -618,7 +767,7 @@
     }
     .filter-pill {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       color: var(--ink-soft);
       padding: 7px 14px;
       border-radius: 999px;
@@ -628,13 +777,13 @@
       transition: all 0.15s;
     }
     .filter-pill:hover {
-      border-color: var(--border-strong);
-      color: var(--ink);
+      border-color: var(--indigo-900);
+      color: var(--indigo-900);
     }
     .filter-pill.active {
-      background: var(--navy);
+      background: var(--indigo-900);
       color: #FCFBF8;
-      border-color: var(--navy);
+      border-color: var(--indigo-900);
     }
     .search-input {
       background: var(--surface);
@@ -646,24 +795,25 @@
       min-width: 240px;
     }
 
-    /* Bannière d'information tarifaire sur Formations */
+    /* Bandeau d'information tarifaire */
     .info-strip {
-      background: var(--surface-muted);
+      background: var(--indigo-50);
+      border: 1px solid var(--indigo-100);
       border-radius: var(--radius-md);
-      padding: 16px 20px;
-      margin-bottom: 24px;
+      padding: 15px 20px;
+      margin-bottom: 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
       flex-wrap: wrap;
       font-size: 14px;
-      color: var(--ink-soft);
+      color: var(--indigo-900);
     }
     .info-strip.member-strip {
       background: var(--success-bg);
-      color: #164E35;
-      border: 1px solid #C6E3D2;
+      color: #144D32;
+      border: 1px solid var(--success-border);
     }
 
     /* Annonces : ligne adaptée */
@@ -677,18 +827,18 @@
       transition: background 0.15s;
     }
     .ad-row:last-child { border-bottom: 0; }
-    .ad-row:hover { background: #FAF8F3; }
+    .ad-row:hover { background: #FAF8F4; }
     .ad-excerpt {
       font-size: 14px;
       color: var(--ink-soft);
       margin: 4px 0 0;
     }
 
-    /* Grille 2 colonnes (SOS Collab' et Adhésion) */
+    /* Grille 2 colonnes */
     .two-col {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
-      gap: 32px;
+      gap: 28px;
       align-items: start;
     }
     .card {
@@ -696,12 +846,35 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 28px;
+      box-shadow: var(--shadow-card);
     }
     .card-muted {
-      background: var(--surface-muted);
+      background: var(--surface-warm);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 24px;
+    }
+
+    /* Étapes numérotées style briques */
+    .step-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      margin-top: 14px;
+    }
+    .step-badge {
+      width: 26px;
+      height: 22px;
+      border-radius: 5px;
+      background: var(--indigo-900);
+      color: #FCFBF8;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
     }
 
     /* Formulaires */
@@ -712,7 +885,7 @@
       display: block;
       font-size: 13.5px;
       font-weight: 600;
-      color: var(--ink);
+      color: var(--indigo-900);
       margin-bottom: 6px;
     }
     .form-control {
@@ -725,9 +898,9 @@
       font-size: 14.5px;
     }
     .form-control:focus {
-      border-color: var(--navy);
+      border-color: var(--indigo-900);
       outline: none;
-      box-shadow: 0 0 0 3px rgba(20, 30, 46, 0.12);
+      box-shadow: 0 0 0 3px rgba(26, 20, 70, 0.14);
     }
     textarea.form-control {
       min-height: 120px;
@@ -743,7 +916,7 @@
     }
     .checkbox-row input {
       margin-top: 3px;
-      accent-color: var(--accent);
+      accent-color: var(--brick);
     }
 
     /* Ressources */
@@ -761,6 +934,7 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 16px;
+      box-shadow: var(--shadow-card);
     }
     .resource-card p {
       margin: 6px 0 0;
@@ -781,8 +955,8 @@
     .pricing-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-      margin-bottom: 28px;
+      gap: 22px;
+      margin-bottom: 26px;
     }
     .pricing-card {
       background: var(--surface);
@@ -793,18 +967,29 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 20px;
+      box-shadow: var(--shadow-card);
     }
     .pricing-card.featured {
-      border-color: var(--navy);
-      border-width: 2px;
+      border: 2px solid var(--indigo-900);
+      position: relative;
+    }
+    .pricing-card.featured::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: var(--brick);
+      border-radius: 12px 12px 0 0;
     }
     .pricing-amount {
       font-family: var(--font-serif);
-      font-size: 40px;
+      font-size: 42px;
       font-weight: 600;
-      color: var(--ink);
+      color: var(--indigo-900);
       line-height: 1;
-      margin: 10px 0 4px;
+      margin: 12px 0 6px;
     }
     .pricing-amount span {
       font-family: var(--font-sans);
@@ -818,7 +1003,7 @@
       margin: 16px 0 0;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
       font-size: 14px;
       color: var(--ink-soft);
     }
@@ -827,7 +1012,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(20, 30, 46, 0.55);
+      background: rgba(17, 13, 48, 0.62);
       display: none;
       align-items: center;
       justify-content: center;
@@ -843,9 +1028,10 @@
       max-width: 540px;
       width: 100%;
       padding: 28px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 24px 60px rgba(17, 13, 48, 0.3);
       max-height: 90vh;
       overflow-y: auto;
+      border-top: 4px solid var(--brick);
     }
     .modal-head {
       display: flex;
@@ -855,14 +1041,14 @@
       margin-bottom: 16px;
     }
     .modal-close {
-      background: var(--surface-muted);
+      background: var(--surface-warm);
       border: 0;
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       cursor: pointer;
-      color: var(--ink);
-      font-size: 18px;
+      color: var(--indigo-900);
+      font-size: 20px;
       line-height: 1;
       flex-shrink: 0;
     }
@@ -874,48 +1060,56 @@
       background: #FFFFFF;
     }
     .choice-box.recommended {
-      border: 2px solid var(--accent);
+      border: 2px solid var(--brick);
       background: #FFFDFC;
     }
 
-    /* Toast de confirmation */
+    /* Toast */
     .toast {
       position: fixed;
       bottom: 24px;
       right: 24px;
-      background: var(--navy);
+      background: var(--indigo-900);
       color: #FCFBF8;
       padding: 13px 18px;
       border-radius: var(--radius-sm);
+      border-left: 4px solid var(--brick);
       font-size: 14px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 12px 28px rgba(17, 13, 48, 0.28);
       opacity: 0;
       transform: translateY(10px);
       pointer-events: none;
       transition: opacity 0.2s, transform 0.2s;
       z-index: 120;
-      max-width: 380px;
+      max-width: 390px;
     }
     .toast.show {
       opacity: 1;
       transform: translateY(0);
     }
 
-    /* Pied de page */
+    /* Pied de page indigo profond */
     footer {
-      background: var(--navy);
-      color: #D2D7DF;
-      padding: 48px 20px 32px;
+      background: var(--indigo-950);
+      color: #CFCBE3;
+      padding: 52px 20px 32px;
       font-size: 14px;
+      border-top: 4px solid var(--brick);
     }
     .footer-inner {
       max-width: var(--max-w);
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 1.4fr 1fr 1fr;
+      grid-template-columns: 1.5fr 1fr 1fr;
       gap: 32px;
       padding-bottom: 32px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
     }
     .footer-title {
       color: #FCFBF8;
@@ -935,7 +1129,7 @@
       background: none;
       border: 0;
       padding: 0;
-      color: #C5CBD6;
+      color: #C7C3DD;
       cursor: pointer;
       font-size: 14px;
       text-align: left;
@@ -952,12 +1146,16 @@
       justify-content: space-between;
       gap: 12px;
       font-size: 12.5px;
-      color: #9AA3B2;
+      color: #9A95B8;
     }
 
     /* Responsive */
-    @media (max-width: 900px) {
-      .hero, .two-col, .pricing-grid, .resources-grid, .footer-inner {
+    @media (max-width: 920px) {
+      .hero-panel {
+        grid-template-columns: 1fr;
+        padding: 32px 24px;
+      }
+      .two-col, .pricing-grid, .resources-grid, .footer-inner {
         grid-template-columns: 1fr;
       }
       .main-nav {
@@ -970,6 +1168,13 @@
         grid-template-columns: 1fr;
         gap: 12px;
       }
+      .date-tile {
+        width: fit-content;
+        padding: 8px 14px;
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+      }
       .row-action {
         align-items: flex-start;
         text-align: left;
@@ -977,11 +1182,18 @@
     }
     @media (max-width: 480px) {
       .header-inner {
-        padding: 12px 14px;
+        padding: 11px 14px;
         gap: 10px;
       }
-      .brand-sep, .brand-sub small {
+      .brand-slogan {
         display: none;
+      }
+      .brand-logo-svg {
+        width: 34px;
+        height: 30px;
+      }
+      .subpage-hero {
+        padding: 26px 20px;
       }
       .search-input {
         min-width: 0;
@@ -995,12 +1207,34 @@
 </head>
 <body>
 
+  <!-- Définition du vrai logo UJA 93 en SVG réutilisable (4 rangées de briques aux coins extérieurs arrondis) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="uja-bricks" viewBox="0 0 120 104">
+        <!-- Rangée 1 : 2 briques (coins haut gauche et haut droit arrondis) -->
+        <path d="M10 0 H57 V22 H0 V10 Q0 0 10 0 Z" fill="currentColor" />
+        <path d="M63 0 H110 Q120 0 120 10 V22 H63 V0 Z" fill="currentColor" />
+        <!-- Rangée 2 : 3 briques (petite, grande, petite) -->
+        <rect x="0" y="27" width="24" height="22" fill="currentColor" />
+        <rect x="30" y="27" width="60" height="22" fill="currentColor" />
+        <rect x="96" y="27" width="24" height="22" fill="currentColor" />
+        <!-- Rangée 3 : 2 briques -->
+        <rect x="0" y="55" width="57" height="22" fill="currentColor" />
+        <rect x="63" y="55" width="57" height="22" fill="currentColor" />
+        <!-- Rangée 4 : 3 briques (coins bas gauche et bas droit arrondis) -->
+        <path d="M0 82 H24 V104 H10 Q0 104 0 94 V82 Z" fill="currentColor" />
+        <rect x="30" y="82" width="60" height="22" fill="currentColor" />
+        <path d="M96 82 H120 V94 Q120 104 110 104 H96 V82 Z" fill="currentColor" />
+      </symbol>
+    </defs>
+  </svg>
+
   <!-- Barre de démonstration pour tester les deux profils -->
   <div class="demo-bar" role="region" aria-label="Simulateur de vue de la maquette">
     <div class="demo-bar-inner">
       <div class="demo-bar-label">
-        <span class="demo-dot" aria-hidden="true"></span>
-        <span><strong>Maquette interactive UJA 93</strong> : testez la différence entre un visiteur et un adhérent connecté</span>
+        <span class="demo-brick-dot" aria-hidden="true"></span>
+        <span><strong>Maquette interactive UJA 93</strong> : basculez entre un visiteur et un adhérent connecté</span>
       </div>
       <div class="demo-toggle" role="group" aria-label="Changer de statut">
         <button type="button" id="btnModeVisitor" aria-pressed="true" onclick="setMemberMode(false)">Vue visiteur</button>
@@ -1012,12 +1246,13 @@
   <!-- En-tête du site -->
   <header class="site-header">
     <div class="header-inner">
-      <button type="button" class="brand" onclick="navigate('accueil')" aria-label="Retour à l'accueil UJA Seine-Saint-Denis">
-        <span class="brand-mark">UJA<span>93</span></span>
-        <span class="brand-sep" aria-hidden="true"></span>
-        <span class="brand-sub">
-          <strong>Seine-Saint-Denis</strong>
-          <small>Barreau de Bobigny</small>
+      <button type="button" class="brand" onclick="navigate('accueil')" aria-label="Retour à l'accueil UJA 93">
+        <svg class="brand-logo-svg" style="color: var(--brick);" aria-hidden="true">
+          <use href="#uja-bricks" />
+        </svg>
+        <span class="brand-wordmark">
+          <span class="brand-title">UJA 93</span>
+          <span class="brand-slogan">L'union fait la force</span>
         </span>
       </button>
 
@@ -1029,9 +1264,7 @@
         <button type="button" class="nav-btn" data-nav="ressources" onclick="navigate('ressources')">Ressources</button>
       </nav>
 
-      <div class="header-actions" id="headerActions">
-        <!-- Rempli dynamiquement selon le statut Visiteur / Adhérent -->
-      </div>
+      <div class="header-actions" id="headerActions"></div>
 
       <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileDrawer" onclick="toggleMobileMenu()">Menu</button>
     </div>
@@ -1050,31 +1283,43 @@
 
     <!-- ==================== PAGE 1 : ACCUEIL ==================== -->
     <section id="page-accueil" class="page-section active" aria-labelledby="hero-title">
-      <div class="hero">
-        <div>
-          <p class="eyebrow">Union des Jeunes Avocats de Seine-Saint-Denis</p>
-          <h1 id="hero-title">Se former, s'entraider et exercer sereinement au barreau de Bobigny.</h1>
+      <div class="hero-panel">
+        <div class="hero-accent-line" aria-hidden="true"></div>
+        <svg class="hero-bg-bricks" style="color: #FFFFFF;" aria-hidden="true">
+          <use href="#uja-bricks" />
+        </svg>
+
+        <div style="position: relative; z-index: 1;">
+          <p class="eyebrow"><span class="eyebrow-brick" aria-hidden="true"></span>Barreau de la Seine-Saint-Denis</p>
+          <h1 id="hero-title">Se former, s'entraider et bâtir son exercice à Bobigny.</h1>
           <p class="lede">
-            Le syndicat des jeunes avocats et élèves-avocats du 93. Accédez à nos formations validées, consultez les offres du barreau et contactez un confrère en toute confidentialité.
+            Le syndicat des jeunes avocats et élèves-avocats du 93. Formations validées incluses dans l'adhésion, petites annonces du barreau et soutien confidentiel entre confrères.
           </p>
           <div class="hero-actions">
-            <button type="button" class="btn btn-primary btn-lg" onclick="navigate('adherer')">Adhérer à l'UJA 93</button>
-            <button type="button" class="btn btn-secondary btn-lg" onclick="navigate('formations')">Voir les formations</button>
+            <button type="button" class="btn btn-primary btn-lg" onclick="navigate('adherer')">Adhérer à l'UJA 93 (25 €)</button>
+            <button type="button" class="btn btn-on-dark btn-lg" onclick="navigate('formations')">Voir les formations</button>
           </div>
-          <p class="hero-note">Toutes nos formations sont accessibles sans surcoût dès l'adhésion annuelle.</p>
+          <div class="hero-motto">
+            <span><strong>L'UNION FAIT LA FORCE</strong></span>
+            <span>Formations incluses toute l'année</span>
+            <span>Entraide confidentielle</span>
+          </div>
         </div>
 
         <aside class="hero-card" aria-label="Avantages de l'adhésion">
           <div class="hero-card-eyebrow">Adhésion annuelle 2026</div>
-          <h2>Un accès direct à l'essentiel, sans frais cachés.</h2>
+          <h2>Rentabilisée dès votre première formation.</h2>
           <ul>
-            <li><span class="check-icon" aria-hidden="true">✓</span><span><strong>Formations incluses</strong> toute l'année (présentiel à Bobigny et visio)</span></li>
-            <li><span class="check-icon" aria-hidden="true">✓</span><span><strong>Guides et modèles pratiques</strong> téléchargeables (collaboration, pénal, honoraires)</span></li>
-            <li><span class="check-icon" aria-hidden="true">✓</span><span><strong>Soutien du syndicat</strong> et défense des jeunes avocats auprès de l'Ordre</span></li>
+            <li><span class="check-brick" aria-hidden="true">✓</span><span><strong>Toutes nos formations incluses</strong> sans surcoût (à Bobigny et en visio)</span></li>
+            <li><span class="check-brick" aria-hidden="true">✓</span><span><strong>Guides et modèles pratiques</strong> téléchargeables (collaboration, pénal, honoraires)</span></li>
+            <li><span class="check-brick" aria-hidden="true">✓</span><span><strong>Défense et réseau</strong> des jeunes avocats auprès de l'Ordre</span></li>
           </ul>
           <div class="hero-card-footer">
-            <div class="price-tag">25 € <span>/ an (10 € élève-avocat)</span></div>
-            <button type="button" class="btn btn-primary btn-sm" onclick="navigate('adherer')">Rejoindre</button>
+            <div class="price-tag">
+              25 €
+              <span>par an (10 € élève-avocat)</span>
+            </div>
+            <button type="button" class="btn btn-indigo btn-sm" onclick="navigate('adherer')">Rejoindre →</button>
           </div>
         </aside>
       </div>
@@ -1083,7 +1328,7 @@
       <div class="section-block">
         <div class="section-head">
           <div>
-            <p class="eyebrow" style="margin-bottom: 6px;">Formation continue</p>
+            <p class="eyebrow" style="margin-bottom: 6px;"><span class="eyebrow-brick" aria-hidden="true"></span>Formation continue</p>
             <h2>Prochaines formations</h2>
           </div>
           <button type="button" class="section-link" onclick="navigate('formations')">Voir tout le programme →</button>
@@ -1095,13 +1340,13 @@
       <div class="section-block">
         <div class="sos-banner">
           <div>
-            <p class="eyebrow" style="margin-bottom: 6px;">Entraide confidentielle</p>
-            <h2>Une difficulté en collaboration ? Contactez SOS Collab'.</h2>
+            <p class="eyebrow" style="margin-bottom: 6px;"><span class="eyebrow-brick" aria-hidden="true"></span>Entraide confidentielle</p>
+            <h2>Une difficulté en collaboration ? Écrivez à SOS Collab'.</h2>
             <p>
-              Rétrocession, rupture de contrat, charge de travail ou question déontologique : écrivez directement aux membres du bureau de l'UJA 93. Échange strictement confidentiel, sans intermédiaire.
+              Rétrocession, rupture de contrat, charge de travail ou question déontologique : contactez directement le bureau de l'UJA 93. Réponse confraternelle, sans messagerie publique ni intermédiaire.
             </p>
           </div>
-          <button type="button" class="btn btn-dark btn-lg" onclick="navigate('sos')">Écrire à SOS Collab'</button>
+          <button type="button" class="btn btn-indigo btn-lg" onclick="navigate('sos')">Contacter SOS Collab'</button>
         </div>
       </div>
 
@@ -1109,7 +1354,7 @@
       <div class="section-block">
         <div class="section-head">
           <div>
-            <p class="eyebrow" style="margin-bottom: 6px;">Vie du barreau</p>
+            <p class="eyebrow" style="margin-bottom: 6px;"><span class="eyebrow-brick" aria-hidden="true"></span>Vie du barreau</p>
             <h2>Dernières petites annonces</h2>
           </div>
           <button type="button" class="section-link" onclick="navigate('annonces')">Toutes les annonces →</button>
@@ -1120,10 +1365,11 @@
 
     <!-- ==================== PAGE 2 : FORMATIONS ==================== -->
     <section id="page-formations" class="page-section" aria-labelledby="formations-title">
-      <div class="page-header">
-        <div>
-          <p class="eyebrow">Formation continue</p>
-          <h1 id="formations-title" style="margin-bottom: 10px;">Formations de l'UJA 93</h1>
+      <div class="subpage-hero">
+        <svg class="subpage-bricks" style="color: #FFFFFF;" aria-hidden="true"><use href="#uja-bricks" /></svg>
+        <div style="position: relative; z-index: 1;">
+          <p class="eyebrow"><span class="eyebrow-brick" aria-hidden="true"></span>Formation continue</p>
+          <h1 id="formations-title">Formations de l'UJA 93</h1>
           <p class="lede">
             Des formations pratiques animées par des confrères du barreau. Visibles par tous, incluses gratuitement pour les adhérents ou accessibles à l'unité.
           </p>
@@ -1152,15 +1398,16 @@
 
     <!-- ==================== PAGE 3 : PETITES ANNONCES ==================== -->
     <section id="page-annonces" class="page-section" aria-labelledby="annonces-title">
-      <div class="page-header">
-        <div>
-          <p class="eyebrow">Opportunités du 93</p>
-          <h1 id="annonces-title" style="margin-bottom: 10px;">Petites annonces</h1>
+      <div class="subpage-hero">
+        <svg class="subpage-bricks" style="color: #FFFFFF;" aria-hidden="true"><use href="#uja-bricks" /></svg>
+        <div style="position: relative; z-index: 1;">
+          <p class="eyebrow"><span class="eyebrow-brick" aria-hidden="true"></span>Opportunités du 93</p>
+          <h1 id="annonces-title">Petites annonces</h1>
           <p class="lede">
             Collaborations, stages, partages de bureaux, vacations et substitutions devant les juridictions de Seine-Saint-Denis.
           </p>
         </div>
-        <button type="button" class="btn btn-primary" onclick="openPostAdModal()">Déposer une annonce</button>
+        <button type="button" class="btn btn-primary" style="position: relative; z-index: 1;" onclick="openPostAdModal()">Déposer une annonce</button>
       </div>
 
       <div class="filters-bar">
@@ -1179,12 +1426,13 @@
 
     <!-- ==================== PAGE 4 : SOS COLLAB' ==================== -->
     <section id="page-sos" class="page-section" aria-labelledby="sos-title">
-      <div class="page-header">
-        <div>
-          <p class="eyebrow">Solidarité &amp; entraide</p>
-          <h1 id="sos-title" style="margin-bottom: 10px;">SOS Collab'</h1>
+      <div class="subpage-hero">
+        <svg class="subpage-bricks" style="color: #FFFFFF;" aria-hidden="true"><use href="#uja-bricks" /></svg>
+        <div style="position: relative; z-index: 1;">
+          <p class="eyebrow"><span class="eyebrow-brick" aria-hidden="true"></span>Solidarité &amp; entraide</p>
+          <h1 id="sos-title">SOS Collab'</h1>
           <p class="lede">
-            Un espace d'écoute direct et confidentiel, animé par des jeunes avocats du bureau de l'UJA 93. Aucune messagerie stockée sur le site : votre message est transmis directement sur la boîte mail dédiée du syndicat.
+            Un espace d'écoute direct et confidentiel, animé par des jeunes avocats du bureau de l'UJA 93. Aucune messagerie stockée sur le site : votre message part directement sur la boîte mail dédiée du syndicat.
           </p>
         </div>
       </div>
@@ -1193,7 +1441,7 @@
         <div class="card">
           <h2 style="font-size: 24px; margin-bottom: 8px;">Nous écrire en toute confidentialité</h2>
           <p style="font-size: 14px; color: var(--muted); margin: 0 0 22px;">
-            Votre demande est envoyée directement à <strong>sos-collab@uja93.fr</strong>. Un confrère du bureau vous répond sous 24 à 48 heures.
+            Votre demande est transmise directement à <strong>sos-collab@uja93.fr</strong>. Un confrère du bureau vous répond sous 24 à 48 heures.
           </p>
 
           <form id="sosForm" onsubmit="submitSosForm(event)">
@@ -1234,11 +1482,18 @@
         <div style="display: flex; flex-direction: column; gap: 18px;">
           <div class="card-muted">
             <h3>Comment fonctionne SOS Collab' ?</h3>
-            <p style="font-size: 14px; color: var(--ink-soft); margin: 8px 0 12px;">
-              <strong>1. Vous nous écrivez</strong> via ce formulaire ou directement par e-mail.<br /><br />
-              <strong>2. Réception directe</strong> sur la messagerie sécurisée du bureau de l'UJA 93 (pas de forum public, pas de messagerie interne).<br /><br />
-              <strong>3. Réponse concrète</strong> par un confrère bénévole, par retour de mail ou par appel téléphonique selon votre préférence.
-            </p>
+            <div class="step-item">
+              <span class="step-badge">1</span>
+              <div style="font-size: 14px; color: var(--ink-soft);"><strong>Vous nous écrivez</strong> via ce formulaire ou directement depuis votre messagerie.</div>
+            </div>
+            <div class="step-item">
+              <span class="step-badge">2</span>
+              <div style="font-size: 14px; color: var(--ink-soft);"><strong>Réception directe</strong> sur la boîte mail sécurisée du bureau de l'UJA 93 (pas de forum, pas de messagerie interne).</div>
+            </div>
+            <div class="step-item">
+              <span class="step-badge">3</span>
+              <div style="font-size: 14px; color: var(--ink-soft);"><strong>Réponse concrète</strong> par un confrère bénévole, par e-mail ou par appel téléphonique selon votre choix.</div>
+            </div>
           </div>
 
           <div class="card">
@@ -1259,12 +1514,13 @@
 
     <!-- ==================== PAGE 5 : RESSOURCES ==================== -->
     <section id="page-ressources" class="page-section" aria-labelledby="ressources-title">
-      <div class="page-header">
-        <div>
-          <p class="eyebrow">Boîte à outils</p>
-          <h1 id="ressources-title" style="margin-bottom: 10px;">Ressources utiles</h1>
+      <div class="subpage-hero">
+        <svg class="subpage-bricks" style="color: #FFFFFF;" aria-hidden="true"><use href="#uja-bricks" /></svg>
+        <div style="position: relative; z-index: 1;">
+          <p class="eyebrow"><span class="eyebrow-brick" aria-hidden="true"></span>Boîte à outils</p>
+          <h1 id="ressources-title">Ressources utiles</h1>
           <p class="lede">
-            Guides pratiques, trames et modèles à jour pour le quotidien du jeune avocat. Le catalogue est public ; le téléchargement est réservé aux adhérents de l'UJA 93.
+            Guides pratiques, trames et modèles à jour pour le quotidien du jeune avocat. Le catalogue est visible par tous ; le téléchargement est réservé aux adhérents de l'UJA 93.
           </p>
         </div>
       </div>
@@ -1276,12 +1532,13 @@
 
     <!-- ==================== PAGE 6 : ADHÉRER ==================== -->
     <section id="page-adherer" class="page-section" aria-labelledby="adherer-title">
-      <div class="page-header">
-        <div>
-          <p class="eyebrow">Rejoindre le syndicat</p>
-          <h1 id="adherer-title" style="margin-bottom: 10px;">Adhérer à l'UJA 93</h1>
+      <div class="subpage-hero">
+        <svg class="subpage-bricks" style="color: #FFFFFF;" aria-hidden="true"><use href="#uja-bricks" /></svg>
+        <div style="position: relative; z-index: 1;">
+          <p class="eyebrow"><span class="eyebrow-brick" aria-hidden="true"></span>Rejoindre le syndicat</p>
+          <h1 id="adherer-title">Adhérer à l'UJA 93</h1>
           <p class="lede">
-            Une cotisation simple de 25 € par an, rentabilisée dès vos premières formations. Le paiement sécurisé crée automatiquement votre accès adhérent.
+            Une cotisation simple de 25 € par an, rentabilisée dès vos premières formations. Le paiement sécurisé active immédiatement votre accès adhérent.
           </p>
         </div>
       </div>
@@ -1318,7 +1575,7 @@
               <li>✓ Accompagnement avant la prestation de serment</li>
             </ul>
           </div>
-          <button type="button" class="btn btn-dark btn-lg" onclick="simulateMembershipPayment('Élève-avocat (10 €/an)')">
+          <button type="button" class="btn btn-indigo btn-lg" onclick="simulateMembershipPayment('Élève-avocat (10 €/an)')">
             Adhérer en ligne (10 €)
           </button>
         </div>
@@ -1334,15 +1591,16 @@
 
     <!-- ==================== PAGE 7 : MON ESPACE (LÉGER) ==================== -->
     <section id="page-espace" class="page-section" aria-labelledby="espace-title">
-      <div class="page-header">
-        <div>
-          <p class="eyebrow">Espace adhérent</p>
-          <h1 id="espace-title" style="margin-bottom: 10px;">Bonjour Me Camille Laurent</h1>
+      <div class="subpage-hero">
+        <svg class="subpage-bricks" style="color: #FFFFFF;" aria-hidden="true"><use href="#uja-bricks" /></svg>
+        <div style="position: relative; z-index: 1;">
+          <p class="eyebrow"><span class="eyebrow-brick" aria-hidden="true"></span>Espace adhérent</p>
+          <h1 id="espace-title">Bonjour Me Camille Laurent</h1>
           <p class="lede">
             Un espace volontairement simple : votre statut de cotisation, vos inscriptions aux formations et l'accès direct aux ressources.
           </p>
         </div>
-        <button type="button" class="btn btn-secondary" onclick="setMemberMode(false); navigate('accueil')">Se déconnecter</button>
+        <button type="button" class="btn btn-on-dark" style="position: relative; z-index: 1;" onclick="setMemberMode(false); navigate('accueil')">Se déconnecter</button>
       </div>
 
       <div class="two-col">
@@ -1377,12 +1635,20 @@
 
   </main>
 
-  <!-- Pied de page sobre -->
+  <!-- Pied de page charte UJA 93 -->
   <footer>
     <div class="footer-inner">
       <div>
-        <div class="footer-title" style="font-size: 18px; letter-spacing: -0.02em;">UJA Seine-Saint-Denis</div>
-        <p style="margin: 0; max-width: 340px; color: #B7C0CE; font-size: 13.5px;">
+        <div class="footer-brand">
+          <svg width="42" height="36" style="color: var(--brick); flex-shrink:0;" aria-hidden="true">
+            <use href="#uja-bricks" />
+          </svg>
+          <div style="font-family: var(--font-brand); line-height: 1.1;">
+            <div style="font-size: 21px; font-weight: 400; letter-spacing: 0.06em; color: #FCFBF8;">UJA 93</div>
+            <div style="font-size: 9px; letter-spacing: 0.16em; color: #B8B2D4; margin-top: 3px;">L'UNION FAIT LA FORCE</div>
+          </div>
+        </div>
+        <p style="margin: 0; max-width: 350px; color: #B8B2D4; font-size: 13.5px;">
           Union des Jeunes Avocats du barreau de la Seine-Saint-Denis.<br />
           Palais de justice de Bobigny, 173 avenue Paul Vaillant-Couturier, 93000 Bobigny.
         </p>
@@ -1394,7 +1660,7 @@
           <li><button type="button" onclick="navigate('annonces')">Petites annonces</button></li>
           <li><button type="button" onclick="navigate('sos')">SOS Collab'</button></li>
           <li><button type="button" onclick="navigate('ressources')">Ressources utiles</button></li>
-          <li><button type="button" onclick="navigate('adherer')">Adhérer</button></li>
+          <li><button type="button" onclick="navigate('adherer')">Adhérer (25 €/an)</button></li>
         </ul>
       </div>
       <div>
@@ -1408,7 +1674,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 UJA Seine-Saint-Denis</span>
+      <span>© 2026 UJA 93 · Union des Jeunes Avocats de Seine-Saint-Denis</span>
       <span>Mentions légales · Politique de confidentialité</span>
     </div>
   </footer>
@@ -1431,7 +1697,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    // Données d'exemple réalistes pour le barreau de Bobigny
     const formations = [
       {
         id: 'f1',
@@ -1557,7 +1822,6 @@
       }
     ];
 
-    // État de la maquette
     let isMember = false;
     let registeredFormationIds = new Set(['f1']);
     let currentFormationTopic = 'toutes';
@@ -1631,7 +1895,7 @@
         } else {
           actionHtml = `
             <div class="row-price"><strong>Inclus dans votre adhésion</strong></div>
-            <button type="button" class="btn btn-dark btn-sm" onclick="toggleRegistration('${f.id}')">S'inscrire gratuitement</button>
+            <button type="button" class="btn btn-indigo btn-sm" onclick="toggleRegistration('${f.id}')">S'inscrire gratuitement</button>
           `;
         }
       } else {
@@ -1643,7 +1907,7 @@
 
       return `
         <div class="list-row">
-          <div class="date-box">
+          <div class="date-tile">
             <span class="date-day">${f.day}</span>
             <span class="date-month">${f.month}</span>
           </div>
@@ -1894,7 +2158,7 @@
             <span>${r.format}</span>
             ${
               isMember
-                ? `<button type="button" class="btn btn-dark btn-sm" onclick="showToast('Téléchargement de « ${r.title.replace(/'/g, "\\'")} » lancé.')">Télécharger</button>`
+                ? `<button type="button" class="btn btn-indigo btn-sm" onclick="showToast('Téléchargement de « ${r.title.replace(/'/g, "\\'")} » lancé.')">Télécharger</button>`
                 : `<button type="button" class="btn btn-secondary btn-sm" onclick="openLockedResourceModal('${r.title.replace(/'/g, "\\'")}')">Réservé adhérents</button>`
             }
           </div>
@@ -1952,7 +2216,7 @@
               <label class="form-label" for="loginEmail">Adresse e-mail professionnelle</label>
               <input type="email" class="form-control" id="loginEmail" value="camille.laurent@barreau93.fr" required />
             </div>
-            <button type="submit" class="btn btn-dark" style="width: 100%;">Recevoir mon lien de connexion</button>
+            <button type="submit" class="btn btn-indigo" style="width: 100%;">Recevoir mon lien de connexion</button>
           </form>
         `
       );
