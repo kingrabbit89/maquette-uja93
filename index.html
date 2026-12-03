@@ -567,7 +567,7 @@
     .event-photo-wrap {
       position: relative;
       width: 100%;
-      aspect-ratio: 16 / 10;
+      aspect-ratio: 4 / 3;
       overflow: hidden;
       background: var(--indigo-900);
     }
@@ -577,6 +577,14 @@
       object-fit: cover;
       display: block;
       transition: transform 0.35s ease;
+    }
+    .event-photo-wrap.is-poster {
+      background: linear-gradient(145deg, #201954 0%, #110D30 100%);
+      padding: 10px;
+    }
+    .event-photo-wrap.is-poster img {
+      object-fit: contain;
+      border-radius: 6px;
     }
     .event-card:hover .event-photo-wrap img {
       transform: scale(1.04);
@@ -1207,7 +1215,7 @@
         <div class="bento-main">
           <div>
             <p class="eyebrow"><span class="eyebrow-brick" aria-hidden="true"></span>Barreau de Bobigny · 93</p>
-            <h1 id="hero-title">Le collectif des jeunes avocats de Seine-Saint-Denis.</h1>
+            <h1 id="hero-title">L'union des jeunes avocats du Barreau de Seine Saint-Denis</h1>
             <p class="lede">
               Des formations pratiques incluses dans l'adhésion, des petites annonces locales et un canal SOS Collab' confidentiel pour ne jamais rester seul dans sa pratique.
             </p>
@@ -1602,38 +1610,39 @@
         </a>
       </div>
 
-      <div class="cards-grid-2" style="margin-bottom: 24px;">
-        <article class="card">
-          <span class="tag tag-accent">Représentation</span>
-          <h3 style="margin-top: 12px;">Défense nationale de la profession</h3>
-          <p style="font-size: 14.5px; color: var(--ink-soft); margin: 6px 0 0;">
-            La FNUJA siège au Conseil National des Barreaux (CNB) et porte la voix des jeunes avocats auprès des pouvoirs publics sur la collaboration libérale, l'aide juridictionnelle, la protection sociale et l'avenir du métier.
-          </p>
-        </article>
+      <div class="two-col" style="margin-bottom: 24px;">
+        <div class="cards-grid-2" style="grid-template-columns: 1fr;">
+          <article class="card">
+            <span class="tag tag-accent">Représentation</span>
+            <h3 style="margin-top: 12px;">Défense nationale de la profession</h3>
+            <p style="font-size: 14.5px; color: var(--ink-soft); margin: 6px 0 0;">
+              La FNUJA siège au Conseil National des Barreaux (CNB) et porte la voix des jeunes avocats auprès des pouvoirs publics sur la collaboration libérale, l'aide juridictionnelle, la protection sociale et l'avenir du métier.
+            </p>
+          </article>
 
-        <article class="card">
-          <span class="tag">Commissions &amp; Congrès</span>
-          <h3 style="margin-top: 12px;">Un congrès annuel et des commissions thématiques</h3>
-          <p style="font-size: 14.5px; color: var(--ink-soft); margin: 6px 0 0;">
-            Chaque année, les UJA de toute la France se réunissent en congrès pour voter les motions nationales et travailler en commissions (collaboration, installation, droit pénal, numérique, égalité, droit des étrangers).
-          </p>
-        </article>
+          <article class="card">
+            <span class="tag">Commissions &amp; Congrès</span>
+            <h3 style="margin-top: 12px;">Congrès annuel, comités et commissions</h3>
+            <p style="font-size: 14.5px; color: var(--ink-soft); margin: 6px 0 0;">
+              Chaque année, les UJA de toute la France se réunissent en congrès et en comités pour voter les motions nationales et travailler en commissions (collaboration, installation, droit pénal, numérique, égalité, droit des étrangers).
+            </p>
+          </article>
 
-        <article class="card">
-          <span class="tag">Outils nationaux</span>
-          <h3 style="margin-top: 12px;">Guides, chartes et ressources nationales</h3>
-          <p style="font-size: 14.5px; color: var(--ink-soft); margin: 6px 0 0;">
-            Guides pratiques de l'installation, chartes de la collaboration, webinaires nationaux et veilles déontologiques accessibles à tous les membres des UJA locales.
-          </p>
-        </article>
+          <article class="card">
+            <span class="tag">Outils &amp; avantages</span>
+            <h3 style="margin-top: 12px;">Guides nationaux et tarifs négociés</h3>
+            <p style="font-size: 14.5px; color: var(--ink-soft); margin: 6px 0 0;">
+              En adhérant à l'UJA 93, vous accédez aux guides pratiques nationaux de la FNUJA ainsi qu'à son réseau de partenaires nationaux (éditeurs juridiques, logiciels, assurances et prévoyance).
+            </p>
+          </article>
+        </div>
 
-        <article class="card">
-          <span class="tag">Avantages membres</span>
-          <h3 style="margin-top: 12px;">Partenariats et tarifs négociés nationaux</h3>
-          <p style="font-size: 14.5px; color: var(--ink-soft); margin: 6px 0 0;">
-            En adhérant à l'UJA 93, vous bénéficiez également du réseau de partenaires nationaux de la FNUJA (éditeurs juridiques, logiciels de cabinet, assurances et prévoyance).
+        <aside class="card" style="padding: 18px; text-align: center;">
+          <img src="assets/uja-congres-fnuja-2026.jpg" alt="Affiche du 83ème Congrès de la FNUJA à Grenoble" style="width: 100%; border-radius: 12px; display: block;" />
+          <p style="font-size: 13px; color: var(--muted); margin: 12px 0 0;">
+            <strong>83e Congrès de la FNUJA</strong> · Grenoble, 12 au 17 mai 2026
           </p>
-        </article>
+        </aside>
       </div>
 
       <div class="card-muted" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;">
@@ -1775,6 +1784,7 @@
         <ul class="footer-links">
           <li><a href="mailto:contact@uja93.fr">contact@uja93.fr</a></li>
           <li><a href="mailto:sos-collab@uja93.fr">sos-collab@uja93.fr</a></li>
+          <li><a href="tel:0782141112">07 82 14 11 12</a></li>
           <li><a href="#top" onclick="showToast('Page LinkedIn UJA 93 (lien externe).'); return false;">LinkedIn</a></li>
           <li><a href="#top" onclick="showToast('Compte Instagram UJA 93 (lien externe).'); return false;">Instagram</a></li>
         </ul>
@@ -1858,35 +1868,60 @@
     const pastEvents = [
       {
         id: 'e1',
-        date: 'Février 2026',
-        place: 'Bobigny · Soirée conviviale',
-        title: 'Soirée de rentrée de l\'UJA 93',
-        desc: 'Près de 80 jeunes avocats et élèves-avocats réunis pour lancer l\'année et accueillir les nouveaux inscrits au barreau.',
-        img: 'assets/event-rentree.jpg'
+        date: '1er - 14 déc. 2026',
+        place: 'Palais de justice de Bobigny · Restos du Cœur',
+        title: 'Collecte de jouets solidaire de l\'UJA 93',
+        desc: 'Dépôt à l\'Ordre des avocats de jeux, peluches, livres et puzzles neufs pour les enfants accompagnés par les Restos du Cœur.',
+        img: 'assets/uja-collecte-jouets.jpg',
+        isPoster: true
       },
       {
         id: 'e2',
-        date: 'Janvier 2026',
-        place: 'Congrès FNUJA',
-        title: 'Participation au Congrès national de la FNUJA',
-        desc: 'La délégation de l\'UJA 93 mobilisée en commissions collaboration, pénal et installation aux côtés des autres UJA.',
-        img: 'assets/event-congres.jpg'
+        date: '28 nov. 2026',
+        place: 'Comité FNUJA',
+        title: 'Participation au Comité national de la FNUJA',
+        desc: 'Présence de l\'UJA 93 au Comité FNUJA pour porter les sujets de terrain des jeunes avocats de Seine-Saint-Denis.',
+        img: 'assets/uja-comite-fnuja-2026.jpg',
+        isPoster: false,
+        pos: 'center center'
       },
       {
         id: 'e3',
-        date: 'Décembre 2025',
-        place: 'Palais de justice de Bobigny',
-        title: 'Rencontre avec le Bâtonnier et le Conseil de l\'Ordre',
-        desc: 'Temps d\'échange constructif sur l\'accueil des jeunes collaborateurs, les vacations et la vie au Palais.',
-        img: 'assets/event-palais.jpg'
+        date: '13 oct. 2026',
+        place: 'Brasserie du Palais · Bobigny',
+        title: 'Apéro de rentrée de l\'UJA 93',
+        desc: 'Moment convivial entre jeunes avocats et confrères du barreau pour lancer l\'année judiciaire ensemble.',
+        img: 'assets/uja-apero-rentree-2026.jpg',
+        isPoster: true
       },
       {
         id: 'e4',
-        date: 'Novembre 2025',
-        place: 'Maison de l\'Avocat',
-        title: 'Atelier pratique : réussir sa première collaboration',
-        desc: 'Retours d\'expérience concrets sur le contrat de collaboration, la rétrocession et le développement de clientèle personnelle.',
-        img: 'assets/event-atelier.jpg'
+        date: 'Rentrée 2026',
+        place: 'Vie institutionnelle · Barreau',
+        title: 'Prise de parole de l\'UJA 93 en robe',
+        desc: 'Représentation des jeunes avocats du barreau de Seine-Saint-Denis lors des temps institutionnels et rentrées solennelles.',
+        img: 'assets/uja-discours-robe.jpg',
+        isPoster: false,
+        pos: 'center 62%'
+      },
+      {
+        id: 'e5',
+        date: '12 - 17 mai 2026',
+        place: 'Grenoble · FNUJA',
+        title: '83ème Congrès de la FNUJA',
+        desc: '« Les jeunes avocats prennent de la hauteur » : une semaine de travaux, commissions et rencontres avec toutes les UJA de France.',
+        img: 'assets/uja-congres-fnuja-2026.jpg',
+        isPoster: true
+      },
+      {
+        id: 'e6',
+        date: 'Soirée UJA 93',
+        place: 'Événement convivial · Bobigny',
+        title: 'Soirée buffet & karaoké entre confrères',
+        desc: 'Un grand moment de détente, de convivialité et de cohésion pour souffler ensemble en dehors du Palais.',
+        img: 'assets/uja-soiree-karaoke.jpg',
+        isPoster: false,
+        pos: 'center 35%'
       }
     ];
 
@@ -2071,8 +2106,8 @@
       const track = document.getElementById('eventsTrack');
       track.innerHTML = pastEvents.map(ev => `
         <button type="button" class="event-card" onclick="openEventModal('${ev.id}')">
-          <div class="event-photo-wrap">
-            <img src="${ev.img}" alt="${ev.title}" loading="lazy" />
+          <div class="event-photo-wrap ${ev.isPoster ? 'is-poster' : ''}">
+            <img src="${ev.img}" alt="${ev.title}" loading="lazy" ${ev.pos ? `style="object-position:${ev.pos};"` : ''} />
             <span class="event-date-badge">${ev.date}</span>
           </div>
           <div class="event-body">
