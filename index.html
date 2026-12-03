@@ -9,7 +9,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      /* Charte officielle UJA 93 : carnet indigo profond + briques vermillon + confort lecture écru */
       --indigo-950: #0F0B2B;
       --indigo-900: #181242;
       --indigo-850: #201954;
@@ -48,10 +47,7 @@
       --card-shadow-hover: 0 12px 28px rgba(24, 18, 66, 0.1);
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
+    *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
 
     @media (prefers-reduced-motion: reduce) {
@@ -130,7 +126,7 @@
       font-weight: 700;
     }
 
-    /* ==================== EN-TETE INDIGO PROFOND (ESPRIT CARNET UJA 93) ==================== */
+    /* ==================== EN-TETE INDIGO PROFOND ==================== */
     .site-header {
       position: sticky;
       top: 0;
@@ -185,11 +181,7 @@
       margin-top: 3px;
     }
 
-    .main-nav {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
+    .main-nav { display: flex; align-items: center; gap: 4px; }
     .nav-btn {
       background: transparent;
       border: 0;
@@ -201,21 +193,14 @@
       cursor: pointer;
       transition: background 0.15s, color 0.15s;
     }
-    .nav-btn:hover {
-      background: rgba(255, 255, 255, 0.1);
-      color: #FFFFFF;
-    }
+    .nav-btn:hover { background: rgba(255, 255, 255, 0.1); color: #FFFFFF; }
     .nav-btn[aria-current="page"] {
-      background: rgba(224, 54, 31, 0.22);
+      background: rgba(224, 54, 31, 0.24);
       color: #FFFFFF;
       font-weight: 700;
     }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
 
     /* Boutons */
     .btn {
@@ -233,66 +218,29 @@
       white-space: nowrap;
     }
     .btn:active { transform: translateY(1px); }
-    .btn-primary {
-      background: var(--brick);
-      color: #FFFFFF;
-    }
-    .btn-primary:hover {
-      background: var(--brick-hover);
-      transform: translateY(-1px);
-    }
-    .btn-indigo {
-      background: var(--indigo-900);
-      color: #FFFFFF;
-    }
-    .btn-indigo:hover {
-      background: var(--indigo-800);
-      transform: translateY(-1px);
-    }
+    .btn-primary { background: var(--brick); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--brick-hover); transform: translateY(-1px); }
+    .btn-indigo { background: var(--indigo-900); color: #FFFFFF; }
+    .btn-indigo:hover { background: var(--indigo-800); transform: translateY(-1px); }
     .btn-secondary {
       background: var(--surface);
       color: var(--indigo-900);
       border-color: var(--border-strong);
     }
-    .btn-secondary:hover {
-      background: var(--surface-alt);
-      border-color: var(--indigo-900);
-    }
+    .btn-secondary:hover { background: var(--surface-alt); border-color: var(--indigo-900); }
     .btn-on-dark {
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.14);
       color: #FFFFFF;
-      border-color: rgba(255, 255, 255, 0.28);
+      border-color: rgba(255, 255, 255, 0.32);
+      backdrop-filter: blur(4px);
     }
-    .btn-on-dark:hover {
-      background: rgba(255, 255, 255, 0.2);
-    }
-    .btn-ghost {
-      background: transparent;
-      color: var(--ink-soft);
-      padding: 8px 12px;
-    }
-    .btn-ghost:hover {
-      background: var(--surface-alt);
-      color: var(--ink);
-    }
-    .btn-ghost-dark {
-      background: transparent;
-      color: #E2DFF2;
-      padding: 8px 12px;
-    }
-    .btn-ghost-dark:hover {
-      background: rgba(255, 255, 255, 0.12);
-      color: #FFFFFF;
-    }
-    .btn-white-pop {
-      background: #FFFFFF;
-      color: var(--indigo-900);
-      width: 100%;
-    }
-    .btn-white-pop:hover {
-      background: #F4F1EA;
-      transform: translateY(-1px);
-    }
+    .btn-on-dark:hover { background: rgba(255, 255, 255, 0.24); }
+    .btn-ghost { background: transparent; color: var(--ink-soft); padding: 8px 12px; }
+    .btn-ghost:hover { background: var(--surface-alt); color: var(--ink); }
+    .btn-ghost-dark { background: transparent; color: #E2DFF2; padding: 8px 12px; }
+    .btn-ghost-dark:hover { background: rgba(255, 255, 255, 0.12); color: #FFFFFF; }
+    .btn-white-pop { background: #FFFFFF; color: var(--indigo-900); width: 100%; }
+    .btn-white-pop:hover { background: #F4F1EA; transform: translateY(-1px); }
     .btn-sm { padding: 7px 14px; font-size: 13px; }
     .btn-lg { padding: 12px 24px; font-size: 15px; }
 
@@ -358,7 +306,7 @@
     .page-section { display: none; }
     .page-section.active { display: block; }
 
-    /* Typographie moderne & lisible */
+    /* Typographie */
     .eyebrow {
       display: inline-flex;
       align-items: center;
@@ -380,16 +328,16 @@
     }
     h1, .h1 {
       font-family: var(--font-display);
-      font-size: clamp(32px, 4.6vw, 50px);
+      font-size: clamp(32px, 4.6vw, 48px);
       font-weight: 700;
-      line-height: 1.06;
+      line-height: 1.07;
       letter-spacing: -0.03em;
       color: var(--ink);
       margin: 0 0 16px;
     }
     h2, .h2 {
       font-family: var(--font-display);
-      font-size: clamp(23px, 3vw, 32px);
+      font-size: clamp(23px, 3vw, 31px);
       font-weight: 700;
       line-height: 1.16;
       letter-spacing: -0.025em;
@@ -413,7 +361,7 @@
       margin: 0;
     }
 
-    /* ==================== ACCUEIL : GRILLE BRIQUES INDIGO + VERMILLON + ECRU ==================== */
+    /* ==================== ACCUEIL : HERO AVEC TRIBUNAL DE BOBIGNY ==================== */
     .bento-hero {
       display: grid;
       grid-template-columns: 1.55fr 1fr;
@@ -423,33 +371,48 @@
     .bento-main {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(140deg, #251D66 0%, #181242 58%, #110D30 100%);
+      background-color: var(--indigo-900);
+      background-image:
+        linear-gradient(108deg, rgba(18, 13, 51, 0.93) 0%, rgba(24, 18, 66, 0.80) 52%, rgba(24, 18, 66, 0.42) 100%),
+        url('assets/tribunal-bobigny.jpg');
+      background-size: cover;
+      background-position: center 42%;
       color: #FFFFFF;
       border-radius: var(--radius-lg);
-      padding: 44px 42px;
-      box-shadow: 0 14px 36px rgba(15, 11, 43, 0.16);
+      padding: 44px 40px 36px;
+      box-shadow: 0 14px 36px rgba(15, 11, 43, 0.18);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      min-height: 360px;
     }
-    .bento-main h1 { color: #FFFFFF; }
-    .bento-main .lede { color: #D7D3EC; }
-    .bento-main .eyebrow { color: #FF9485; }
-
-    .hero-bg-bricks {
-      position: absolute;
-      right: -24px;
-      bottom: -24px;
-      width: 260px;
-      height: 230px;
-      opacity: 0.075;
-      pointer-events: none;
+    .bento-main h1 {
+      color: #FFFFFF;
+      text-shadow: 0 2px 14px rgba(15, 11, 43, 0.45);
     }
+    .bento-main .lede {
+      color: #ECE9F8;
+      text-shadow: 0 1px 8px rgba(15, 11, 43, 0.45);
+    }
+    .bento-main .eyebrow { color: #FF9A8B; }
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
       margin-top: 28px;
+    }
+    .hero-photo-caption {
+      margin-top: 22px;
+      align-self: flex-end;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #FFFFFF;
+      background: rgba(15, 11, 43, 0.62);
+      backdrop-filter: blur(6px);
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
     }
 
     /* Carte adhésion vermillon */
@@ -487,13 +450,9 @@
       gap: 9px;
       font-size: 14px;
     }
-    .bento-adhesion li {
-      display: flex;
-      gap: 9px;
-      align-items: flex-start;
-    }
+    .bento-adhesion li { display: flex; gap: 9px; align-items: flex-start; }
 
-    /* Rangée 2 : 3 briques claires & reposantes */
+    /* Rangée 2 : 3 briques claires */
     .bento-row-2 {
       display: grid;
       grid-template-columns: 1.15fr 1fr 0.85fr;
@@ -519,11 +478,7 @@
       box-shadow: var(--card-shadow-hover);
       border-color: var(--indigo-800);
     }
-    .bento-tile-arrow {
-      font-weight: 700;
-      color: var(--brick);
-      font-size: 14px;
-    }
+    .bento-tile-arrow { font-weight: 700; color: var(--brick); font-size: 14px; }
     .bento-tile-stat {
       font-family: var(--font-display);
       font-size: 40px;
@@ -554,7 +509,109 @@
     }
     .ribbon-sep { color: var(--brick); }
 
-    /* En-tête de sous-page indigo chic */
+    /* ==================== CARROUSEL EVENEMENTS EN IMAGES ==================== */
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .carousel-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--indigo-900);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .carousel-btn:hover {
+      background: var(--indigo-900);
+      border-color: var(--indigo-900);
+      color: #FFFFFF;
+    }
+    .events-track {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding: 4px 2px 14px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-strong) transparent;
+    }
+    .event-card {
+      flex: 0 0 340px;
+      scroll-snap-align: start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+      cursor: pointer;
+      text-align: left;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .event-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--card-shadow-hover);
+    }
+    .event-photo-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: var(--indigo-900);
+    }
+    .event-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .event-card:hover .event-photo-wrap img {
+      transform: scale(1.04);
+    }
+    .event-date-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(24, 18, 66, 0.88);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+    .event-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .event-place {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--brick);
+    }
+    .event-desc {
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      margin: 2px 0 0;
+      line-height: 1.5;
+    }
+
+    /* En-tête de sous-page */
     .subpage-hero {
       position: relative;
       overflow: hidden;
@@ -604,7 +661,7 @@
     }
     .section-link:hover { text-decoration: underline; }
 
-    /* Listes claires & reposantes pour les yeux */
+    /* Listes */
     .editorial-list {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -667,14 +724,8 @@
       background: var(--indigo-50);
       color: var(--indigo-900);
     }
-    .tag-accent {
-      background: var(--brick-soft);
-      color: var(--brick);
-    }
-    .tag-success {
-      background: var(--success-bg);
-      color: var(--success);
-    }
+    .tag-accent { background: var(--brick-soft); color: var(--brick); }
+    .tag-success { background: var(--success-bg); color: var(--success); }
     .row-action {
       display: flex;
       flex-direction: column;
@@ -722,7 +773,7 @@
       min-width: 240px;
     }
 
-    /* Bandeau d'information tarifaire */
+    /* Bandeau d'information */
     .info-strip {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -760,12 +811,17 @@
     .ad-row:hover { background: #FAF9F6; }
     .ad-excerpt { font-size: 14px; color: var(--ink-soft); margin: 4px 0 0; }
 
-    /* Grille 2 colonnes */
+    /* Grilles */
     .two-col {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
       gap: 26px;
       align-items: start;
+    }
+    .cards-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
     }
     .card {
       background: var(--surface);
@@ -836,7 +892,7 @@
     }
     .checkbox-row input { margin-top: 3px; accent-color: var(--brick); }
 
-    /* Ressources */
+    /* Ressources & Partenaires */
     .resources-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -867,6 +923,21 @@
       border-top: 1px solid var(--border);
       font-size: 13px;
       color: var(--muted);
+    }
+    .partner-logo-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: var(--indigo-50);
+      border: 1px solid var(--indigo-100);
+      color: var(--indigo-900);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
     }
 
     /* Tarifs */
@@ -921,7 +992,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 11, 43, 0.65);
+      background: rgba(15, 11, 43, 0.68);
       display: none;
       align-items: center;
       justify-content: center;
@@ -933,7 +1004,7 @@
       background: var(--surface);
       color: var(--ink);
       border-radius: var(--radius-lg);
-      max-width: 540px;
+      max-width: 580px;
       width: 100%;
       padding: 28px;
       box-shadow: 0 24px 60px rgba(15, 11, 43, 0.35);
@@ -993,7 +1064,7 @@
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
-    /* Pied de page indigo profond */
+    /* Pied de page (4 colonnes pour inclure FNUJA et Partenaires) */
     footer {
       background: var(--indigo-950);
       color: #CFCBE3;
@@ -1005,8 +1076,8 @@
       max-width: var(--max-w);
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 1.5fr 1fr 1fr;
-      gap: 32px;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 28px;
       padding-bottom: 32px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
@@ -1030,10 +1101,10 @@
 
     /* Responsive */
     @media (max-width: 940px) {
-      .bento-hero, .bento-row-2, .two-col, .pricing-grid, .resources-grid, .footer-inner {
+      .bento-hero, .bento-row-2, .two-col, .cards-grid-2, .pricing-grid, .resources-grid, .footer-inner {
         grid-template-columns: 1fr;
       }
-      .bento-main { padding: 30px 24px; }
+      .bento-main { padding: 30px 24px; min-height: 320px; }
       .main-nav { display: none; }
       .mobile-menu-btn { display: inline-flex; }
       .list-row, .ad-row { grid-template-columns: 1fr; gap: 12px; }
@@ -1045,6 +1116,7 @@
         gap: 8px;
       }
       .row-action { align-items: flex-start; text-align: left; }
+      .event-card { flex: 0 0 290px; }
     }
     @media (max-width: 480px) {
       .header-inner { padding: 11px 14px; gap: 10px; }
@@ -1057,7 +1129,7 @@
 </head>
 <body>
 
-  <!-- Logo officiel UJA 93 (4 rangées de briques aux coins extérieurs arrondis) -->
+  <!-- Logo officiel UJA 93 -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
       <symbol id="uja-bricks" viewBox="0 0 120 104">
@@ -1089,7 +1161,7 @@
     </div>
   </div>
 
-  <!-- En-tête indigo profond (fidèle au carnet UJA 93) -->
+  <!-- En-tête indigo profond -->
   <header class="site-header">
     <div class="header-inner">
       <button type="button" class="brand" onclick="navigate('accueil')" aria-label="Retour à l'accueil UJA 93">
@@ -1130,23 +1202,21 @@
     <!-- ==================== PAGE 1 : ACCUEIL ==================== -->
     <section id="page-accueil" class="page-section active" aria-labelledby="hero-title">
 
-      <!-- Rangée 1 : Grand bloc indigo + Bloc rouge brique Adhésion -->
+      <!-- Rangée 1 : Grand bloc avec photo du Tribunal judiciaire de Bobigny + Bloc Adhésion -->
       <div class="bento-hero">
         <div class="bento-main">
-          <svg class="hero-bg-bricks" style="color: #FFFFFF;" aria-hidden="true">
-            <use href="#uja-bricks" />
-          </svg>
-          <div style="position: relative; z-index: 1;">
+          <div>
             <p class="eyebrow"><span class="eyebrow-brick" aria-hidden="true"></span>Barreau de Bobigny · 93</p>
             <h1 id="hero-title">Le collectif des jeunes avocats de Seine-Saint-Denis.</h1>
             <p class="lede">
               Des formations pratiques incluses dans l'adhésion, des petites annonces locales et un canal SOS Collab' confidentiel pour ne jamais rester seul dans sa pratique.
             </p>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary btn-lg" onclick="navigate('formations')">Voir les formations</button>
+              <button type="button" class="btn btn-on-dark btn-lg" onclick="navigate('sos')">SOS Collab'</button>
+            </div>
           </div>
-          <div class="hero-actions" style="position: relative; z-index: 1;">
-            <button type="button" class="btn btn-primary btn-lg" onclick="navigate('formations')">Voir les formations</button>
-            <button type="button" class="btn btn-on-dark btn-lg" onclick="navigate('sos')">SOS Collab'</button>
-          </div>
+          <span class="hero-photo-caption">Tribunal judiciaire de Bobigny</span>
         </div>
 
         <aside class="bento-adhesion" aria-label="Adhésion UJA 93">
@@ -1217,6 +1287,21 @@
           <button type="button" class="section-link" onclick="navigate('formations')">Tout le programme →</button>
         </div>
         <div class="editorial-list" id="homeFormationsList"></div>
+      </div>
+
+      <!-- Carrousel : L'UJA 93 sur le terrain (événements avec photos) -->
+      <div class="section-block">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" style="margin-bottom: 6px;"><span class="eyebrow-brick" aria-hidden="true"></span>Vie du syndicat</p>
+            <h2>L'UJA 93 en images</h2>
+          </div>
+          <div class="carousel-controls" aria-label="Faire défiler les événements">
+            <button type="button" class="carousel-btn" aria-label="Événement précédent" onclick="scrollEvents(-1)">←</button>
+            <button type="button" class="carousel-btn" aria-label="Événement suivant" onclick="scrollEvents(1)">→</button>
+          </div>
+        </div>
+        <div class="events-track" id="eventsTrack"></div>
       </div>
 
       <!-- Dernières annonces -->
@@ -1501,9 +1586,155 @@
       </div>
     </section>
 
+    <!-- ==================== PAGE 8 : LA FNUJA (ACCESSIBLE EN BAS DE PAGE) ==================== -->
+    <section id="page-fnuja" class="page-section" aria-labelledby="fnuja-title">
+      <div class="subpage-hero">
+        <svg class="subpage-bricks" style="color: #FFFFFF;" aria-hidden="true"><use href="#uja-bricks" /></svg>
+        <div style="position: relative; z-index: 1;">
+          <p class="eyebrow"><span class="eyebrow-brick" aria-hidden="true"></span>Réseau national</p>
+          <h1 id="fnuja-title">La FNUJA</h1>
+          <p class="lede">
+            L'UJA Seine-Saint-Denis est membre de la Fédération Nationale des Unions de Jeunes Avocats (FNUJA), premier syndicat représentatif des jeunes avocats en France.
+          </p>
+        </div>
+        <a href="https://www.fnuja.com/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg" style="position: relative; z-index: 1;">
+          Visiter fnuja.com ↗
+        </a>
+      </div>
+
+      <div class="cards-grid-2" style="margin-bottom: 24px;">
+        <article class="card">
+          <span class="tag tag-accent">Représentation</span>
+          <h3 style="margin-top: 12px;">Défense nationale de la profession</h3>
+          <p style="font-size: 14.5px; color: var(--ink-soft); margin: 6px 0 0;">
+            La FNUJA siège au Conseil National des Barreaux (CNB) et porte la voix des jeunes avocats auprès des pouvoirs publics sur la collaboration libérale, l'aide juridictionnelle, la protection sociale et l'avenir du métier.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="tag">Commissions &amp; Congrès</span>
+          <h3 style="margin-top: 12px;">Un congrès annuel et des commissions thématiques</h3>
+          <p style="font-size: 14.5px; color: var(--ink-soft); margin: 6px 0 0;">
+            Chaque année, les UJA de toute la France se réunissent en congrès pour voter les motions nationales et travailler en commissions (collaboration, installation, droit pénal, numérique, égalité, droit des étrangers).
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="tag">Outils nationaux</span>
+          <h3 style="margin-top: 12px;">Guides, chartes et ressources nationales</h3>
+          <p style="font-size: 14.5px; color: var(--ink-soft); margin: 6px 0 0;">
+            Guides pratiques de l'installation, chartes de la collaboration, webinaires nationaux et veilles déontologiques accessibles à tous les membres des UJA locales.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="tag">Avantages membres</span>
+          <h3 style="margin-top: 12px;">Partenariats et tarifs négociés nationaux</h3>
+          <p style="font-size: 14.5px; color: var(--ink-soft); margin: 6px 0 0;">
+            En adhérant à l'UJA 93, vous bénéficiez également du réseau de partenaires nationaux de la FNUJA (éditeurs juridiques, logiciels de cabinet, assurances et prévoyance).
+          </p>
+        </article>
+      </div>
+
+      <div class="card-muted" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;">
+        <div>
+          <h3>Découvrir toutes les actions et actualités de la FNUJA</h3>
+          <p style="font-size: 14px; color: var(--ink-soft); margin: 4px 0 0;">
+            Retrouvez les communiqués, motions, dates du prochain congrès et toutes les offres nationales sur le site officiel.
+          </p>
+        </div>
+        <a href="https://www.fnuja.com/" target="_blank" rel="noopener noreferrer" class="btn btn-indigo">
+          Accéder au site officiel de la FNUJA ↗
+        </a>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 9 : NOS PARTENAIRES (ACCESSIBLE EN BAS DE PAGE) ==================== -->
+    <section id="page-partenaires" class="page-section" aria-labelledby="partenaires-title">
+      <div class="subpage-hero">
+        <svg class="subpage-bricks" style="color: #FFFFFF;" aria-hidden="true"><use href="#uja-bricks" /></svg>
+        <div style="position: relative; z-index: 1;">
+          <p class="eyebrow"><span class="eyebrow-brick" aria-hidden="true"></span>Avantages &amp; soutiens</p>
+          <h1 id="partenaires-title">Nos partenaires</h1>
+          <p class="lede">
+            Les partenaires qui soutiennent l'UJA Seine-Saint-Denis tout au long de l'année et proposent des conditions préférentielles aux jeunes avocats adhérents.
+          </p>
+        </div>
+        <a href="mailto:contact@uja93.fr?subject=Partenariat%20UJA%2093" class="btn btn-primary" style="position: relative; z-index: 1;">
+          Devenir partenaire
+        </a>
+      </div>
+
+      <div class="cards-grid-2" style="margin-bottom: 24px;">
+        <article class="resource-card">
+          <div>
+            <div class="partner-logo-box">EJ</div>
+            <span class="tag">Édition juridique</span>
+            <h3 style="margin-top: 10px;">Partenaire Documentation &amp; Codes</h3>
+            <p>Tarifs préférentiels sur les abonnements aux bases juridiques en ligne et ouvrages de référence pour les jeunes avocats et élèves-avocats du 93.</p>
+          </div>
+          <div class="resource-foot">
+            <span>Avantage adhérent UJA 93</span>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="showToast('Emplacement prévu pour le lien ou code partenaire.')">Voir l'offre</button>
+          </div>
+        </article>
+
+        <article class="resource-card">
+          <div>
+            <div class="partner-logo-box">AP</div>
+            <span class="tag">Assurance &amp; Prévoyance</span>
+            <h3 style="margin-top: 10px;">Partenaire Protection Sociale</h3>
+            <p>Accompagnement dédié à l'installation : prévoyance, mutuelle, responsabilité civile et conseils sur les cotisations CNBF et URSSAF.</p>
+          </div>
+          <div class="resource-foot">
+            <span>Bilan personnalisé offert</span>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="showToast('Emplacement prévu pour le lien ou contact partenaire.')">Voir l'offre</button>
+          </div>
+        </article>
+
+        <article class="resource-card">
+          <div>
+            <div class="partner-logo-box">EC</div>
+            <span class="tag">Comptabilité &amp; Gestion</span>
+            <h3 style="margin-top: 10px;">Partenaire Expertise Comptable</h3>
+            <p>Conditions spéciales première installation pour la tenue comptable, le choix du statut (EI, SELARL) et les déclarations fiscales.</p>
+          </div>
+          <div class="resource-foot">
+            <span>Tarif jeune avocat</span>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="showToast('Emplacement prévu pour le lien ou contact partenaire.')">Voir l'offre</button>
+          </div>
+        </article>
+
+        <article class="resource-card">
+          <div>
+            <div class="partner-logo-box">BP</div>
+            <span class="tag">Banque &amp; Financement</span>
+            <h3 style="margin-top: 10px;">Partenaire Bancaire Professions Libérales</h3>
+            <p>Ouverture de compte professionnel simplifiée, financement d'installation et interlocuteur dédié aux avocats du barreau de Bobigny.</p>
+          </div>
+          <div class="resource-foot">
+            <span>Offre dédiée Barreau 93</span>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="showToast('Emplacement prévu pour le lien ou contact partenaire.')">Voir l'offre</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="card-muted" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;">
+        <div>
+          <h3>Vous souhaitez devenir partenaire de l'UJA 93 ?</h3>
+          <p style="font-size: 14px; color: var(--ink-soft); margin: 4px 0 0;">
+            Soutenez nos formations, nos événements de rentrée et les jeunes avocats de Seine-Saint-Denis.
+          </p>
+        </div>
+        <a href="mailto:contact@uja93.fr?subject=Demande%20de%20partenariat%20UJA%2093" class="btn btn-indigo">
+          Contacter le bureau
+        </a>
+      </div>
+    </section>
+
   </main>
 
-  <!-- Pied de page indigo profond -->
+  <!-- Pied de page avec liens FNUJA et Partenaires (absents du menu du haut) -->
   <footer>
     <div class="footer-inner">
       <div>
@@ -1516,7 +1747,7 @@
             <div style="font-size: 9px; letter-spacing: 0.16em; color: #B8B2D4; margin-top: 3px;">L'UNION FAIT LA FORCE</div>
           </div>
         </div>
-        <p style="margin: 0; max-width: 350px; color: #B8B2D4; font-size: 13.5px;">
+        <p style="margin: 0; max-width: 320px; color: #B8B2D4; font-size: 13.5px;">
           Union des Jeunes Avocats du barreau de la Seine-Saint-Denis.<br />
           Palais de justice de Bobigny, 173 avenue Paul Vaillant-Couturier, 93000 Bobigny.
         </p>
@@ -1532,6 +1763,14 @@
         </ul>
       </div>
       <div>
+        <div class="footer-title">Réseau &amp; partenaires</div>
+        <ul class="footer-links">
+          <li><button type="button" onclick="navigate('fnuja')">La FNUJA</button></li>
+          <li><a href="https://www.fnuja.com/" target="_blank" rel="noopener noreferrer">Site officiel FNUJA ↗</a></li>
+          <li><button type="button" onclick="navigate('partenaires')">Nos partenaires</button></li>
+        </ul>
+      </div>
+      <div>
         <div class="footer-title">Contact</div>
         <ul class="footer-links">
           <li><a href="mailto:contact@uja93.fr">contact@uja93.fr</a></li>
@@ -1543,7 +1782,7 @@
     </div>
     <div class="footer-bottom">
       <span>© 2026 UJA 93 · Union des Jeunes Avocats de Seine-Saint-Denis</span>
-      <span>Mentions légales · Politique de confidentialité</span>
+      <span>Mentions légales · Politique de confidentialité · Photo du tribunal : Clicsouris (CC BY-SA)</span>
     </div>
   </footer>
 
@@ -1613,6 +1852,41 @@
         time: '14h00 - 16h00 (2h validées)',
         speaker: 'Me Thomas Lefèvre',
         unitPrice: 20
+      }
+    ];
+
+    const pastEvents = [
+      {
+        id: 'e1',
+        date: 'Février 2026',
+        place: 'Bobigny · Soirée conviviale',
+        title: 'Soirée de rentrée de l\'UJA 93',
+        desc: 'Près de 80 jeunes avocats et élèves-avocats réunis pour lancer l\'année et accueillir les nouveaux inscrits au barreau.',
+        img: 'assets/event-rentree.jpg'
+      },
+      {
+        id: 'e2',
+        date: 'Janvier 2026',
+        place: 'Congrès FNUJA',
+        title: 'Participation au Congrès national de la FNUJA',
+        desc: 'La délégation de l\'UJA 93 mobilisée en commissions collaboration, pénal et installation aux côtés des autres UJA.',
+        img: 'assets/event-congres.jpg'
+      },
+      {
+        id: 'e3',
+        date: 'Décembre 2025',
+        place: 'Palais de justice de Bobigny',
+        title: 'Rencontre avec le Bâtonnier et le Conseil de l\'Ordre',
+        desc: 'Temps d\'échange constructif sur l\'accueil des jeunes collaborateurs, les vacations et la vie au Palais.',
+        img: 'assets/event-palais.jpg'
+      },
+      {
+        id: 'e4',
+        date: 'Novembre 2025',
+        place: 'Maison de l\'Avocat',
+        title: 'Atelier pratique : réussir sa première collaboration',
+        desc: 'Retours d\'expérience concrets sur le contrat de collaboration, la rétrocession et le développement de clientèle personnelle.',
+        img: 'assets/event-atelier.jpg'
       }
     ];
 
@@ -1763,13 +2037,13 @@
         } else {
           actionHtml = `
             <div class="row-price"><strong>Inclus dans votre adhésion</strong></div>
-            <button type="button" class="btn btn-indigo btn-sm" onclick="toggleRegistration('${f.id}')">S'inscrire gratuitement</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="toggleRegistration('${f.id}')">S'inscrire gratuitement</button>
           `;
         }
       } else {
         actionHtml = `
           <div class="row-price"><strong>Gratuit adhérent</strong> · ${f.unitPrice} € à l'unité</div>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="openFormationModal('${f.id}')">S'inscrire</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="openFormationModal('${f.id}')">S'inscrire</button>
         `;
       }
 
@@ -1791,6 +2065,47 @@
           <div class="row-action">${actionHtml}</div>
         </div>
       `;
+    }
+
+    function renderEventsCarousel() {
+      const track = document.getElementById('eventsTrack');
+      track.innerHTML = pastEvents.map(ev => `
+        <button type="button" class="event-card" onclick="openEventModal('${ev.id}')">
+          <div class="event-photo-wrap">
+            <img src="${ev.img}" alt="${ev.title}" loading="lazy" />
+            <span class="event-date-badge">${ev.date}</span>
+          </div>
+          <div class="event-body">
+            <span class="event-place">${ev.place}</span>
+            <h3 style="margin:0;">${ev.title}</h3>
+            <p class="event-desc">${ev.desc}</p>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function scrollEvents(direction) {
+      const track = document.getElementById('eventsTrack');
+      if (!track) return;
+      const step = 360;
+      if (direction > 0 && track.scrollLeft + track.clientWidth >= track.scrollWidth - 20) {
+        track.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        track.scrollBy({ left: direction * step, behavior: 'smooth' });
+      }
+    }
+
+    function openEventModal(id) {
+      const ev = pastEvents.find(e => e.id === id);
+      if (!ev) return;
+      openModal(
+        ev.date + ' · ' + ev.place,
+        ev.title,
+        `
+          <img src="${ev.img}" alt="${ev.title}" style="width:100%; border-radius: 12px; margin-bottom: 16px; display:block;" />
+          <p style="font-size: 14.5px; color: var(--ink-soft); margin: 0;">${ev.desc}</p>
+        `
+      );
     }
 
     function renderHome() {
@@ -2125,9 +2440,25 @@
       toastTimer = setTimeout(() => el.classList.remove('show'), 3600);
     }
 
+    // Défilement automatique doux du carrousel (en pause au survol)
+    let carouselPaused = false;
+    const trackEl = document.getElementById('eventsTrack');
+    if (trackEl) {
+      trackEl.addEventListener('mouseenter', () => { carouselPaused = true; });
+      trackEl.addEventListener('mouseleave', () => { carouselPaused = false; });
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        setInterval(() => {
+          if (!carouselPaused && currentPage === 'accueil') {
+            scrollEvents(1);
+          }
+        }, 5000);
+      }
+    }
+
     // Initialisation
     renderHeaderActions();
     renderHome();
+    renderEventsCarousel();
     renderFormations();
     renderAds();
     renderResources();
